@@ -651,35 +651,56 @@ body {
 .learn-tooltip-trigger:hover::before {
   opacity: 1;
 }
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.3);}}
 </style>
 </head>
 <body>
 <header>
   <button id="mobile-back-btn" onclick="window.history.back()" style="display:none;background:none;border:none;color:var(--gold);font-size:20px;cursor:pointer;padding:4px 8px;line-height:1;flex-shrink:0;" aria-label="Retour">←</button>
   <div class="logo" id="header-logo">
-    <svg width="44" height="52" viewBox="0 0 44 52" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
-      <!-- Robe bordeaux -->
-      <ellipse cx="22" cy="38" rx="11" ry="14" fill="#8b2635"/>
-      <rect x="11" y="28" width="22" height="16" rx="2" fill="#8b2635"/>
-      <!-- Corps / torse -->
-      <rect x="15" y="20" width="14" height="12" rx="3" fill="#9b3040"/>
-      <!-- Voile blanc -->
-      <ellipse cx="22" cy="12" rx="9" ry="4" fill="#e8e0d0" opacity="0.9"/>
-      <path d="M13 12 Q10 18 12 26 Q15 20 22 20 Q29 20 32 26 Q34 18 31 12 Z" fill="#e8e0d0" opacity="0.85"/>
+    <svg width="46" height="52" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
+      <defs>
+        <linearGradient id="vesta-robe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a63446"/>
+          <stop offset="1" stop-color="#6b1f2a"/>
+        </linearGradient>
+        <linearGradient id="vesta-flame" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ff6a00"/>
+          <stop offset="0.5" stop-color="#ffb800"/>
+          <stop offset="1" stop-color="#fff3b0"/>
+        </linearGradient>
+        <radialGradient id="vesta-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffd700" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="#ffd700" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="vesta-veil" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#faf6ec"/>
+          <stop offset="1" stop-color="#d8cdb5"/>
+        </linearGradient>
+      </defs>
+      <!-- Halo doré -->
+      <circle cx="34" cy="13" r="12" fill="url(#vesta-glow)"/>
+      <!-- Robe (dégradé bordeaux) -->
+      <path d="M23 30 Q12 32 11 50 L35 50 Q34 32 23 30 Z" fill="url(#vesta-robe)"/>
+      <ellipse cx="23" cy="49" rx="12" ry="2.5" fill="#6b1f2a" opacity="0.6"/>
+      <!-- Plis de robe -->
+      <path d="M18 36 L17 50 M23 34 L23 50 M28 36 L29 50" stroke="#6b1f2a" stroke-width="0.7" opacity="0.5" fill="none"/>
+      <!-- Torse -->
+      <path d="M18 22 Q18 30 23 31 Q28 30 28 22 Z" fill="#9b3040"/>
+      <!-- Voile blanc crème -->
+      <path d="M14 13 Q10 22 14 30 Q17 23 23 22 Q29 23 32 30 Q36 22 32 13 Q30 20 23 20 Q16 20 14 13 Z" fill="url(#vesta-veil)"/>
       <!-- Tête -->
-      <circle cx="22" cy="10" r="5.5" fill="#f5d5b0"/>
-      <!-- Cheveux sombres -->
-      <path d="M17 9 Q18 5 22 4 Q26 5 27 9 Q26 7 22 7 Q18 7 17 9Z" fill="#3a2518"/>
-      <!-- Bras gauche (main basse) -->
-      <path d="M15 24 Q12 26 13 30" stroke="#f5d5b0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <!-- Bras droit levé avec flamme -->
-      <path d="M29 22 Q32 18 31 14" stroke="#f5d5b0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <!-- Main droite -->
-      <circle cx="31" cy="13" r="2" fill="#f5d5b0"/>
-      <!-- Flamme -->
-      <path d="M29 13 Q30 9 31 7 Q32 9 33 8 Q33 11 32 13 Q31 15 30 14 Z" fill="#ff8c00"/>
-      <path d="M30 11 Q31 8 31.5 6 Q32.5 8 32 11 Q31.5 13 31 12 Z" fill="#ffd700"/>
-      <path d="M30.5 12 Q31 10 31.5 9 Q32 10.5 31.5 12.5 Z" fill="#fff7a0" opacity="0.8"/>
+      <circle cx="23" cy="12" r="5.5" fill="#f3d2ab"/>
+      <!-- Cheveux -->
+      <path d="M17.5 11 Q18 5 23 4.5 Q28 5 28.5 11 Q27 7.5 23 7.5 Q19 7.5 17.5 11 Z" fill="#2e1d12"/>
+      <!-- Bras droit levé -->
+      <path d="M28 24 Q33 20 34 14" stroke="#f3d2ab" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="13" r="2.2" fill="#f3d2ab"/>
+      <!-- Flamme sacrée (dégradé) -->
+      <path d="M31.5 13 Q33 7 34 4 Q35 7 36.5 6 Q36.5 10 35 13 Q34 16 32.5 14.5 Z" fill="url(#vesta-flame)"/>
+      <path d="M33 11 Q34 7 34.3 5 Q35 7.5 34.5 11 Q34 13 33.5 12 Z" fill="#fff7c0" opacity="0.9"/>
+      <!-- Bras gauche -->
+      <path d="M18 26 Q13 28 14 33" stroke="#f3d2ab" stroke-width="2.6" fill="none" stroke-linecap="round"/>
     </svg>
     <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
       <span style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold);letter-spacing:4px;text-transform:uppercase;">VESTA</span>
@@ -714,7 +735,7 @@ body {
   <button class="nb" data-page="retraite">🏖 Retraite 2057</button>
   <button class="nb" data-page="strategie">📋 Stratégie</button>
   <button class="nb" data-page="outils">🛠 Outils</button>
-  <button class="nb" data-page="opportunites">🔍 Opportunités</button><button class="nb" data-page="actu">📰 Actualités</button>
+  <button class="nb" data-page="apprendre">🎓 Apprendre</button><button class="nb" data-page="opportunites">🔍 Opportunités</button><button class="nb" data-page="actu">📰 Actualités</button>
   <button class="nb" data-page="history">🕐 Historique</button>
 </nav>
 
@@ -801,8 +822,7 @@ body {
     <div class="chd" style="justify-content:space-between;">
       <span>&#129302; Vesta — Conseil patrimonial</span>
       <div style="display:flex;gap:6px;">
-        <button class="btn sm" id="btn-ia-quick" style="background:linear-gradient(135deg,#5b8dee,#9b72cf);color:#fff;font-size:11px;" onclick="exporterRapportMensuel()">📋 Rapport mensuel</button>
-        <button class="btn gh sm" style="font-size:11px;" onclick="ouvrirModalIA()">Chat complet</button>
+        <button class="btn sm" id="btn-ia-quick" style="background:linear-gradient(135deg,#d4a853,#c9a84c);color:#1a1a2e;font-weight:700;font-size:11px;" onclick="exporterRapportMensuel()">📋 Rapport mensuel via Claude.ai</button>
       </div>
     </div>
     <div id="ia-conseil-content" style="font-size:12px;color:var(--muted);line-height:1.6;min-height:60px;">
@@ -1709,6 +1729,20 @@ body {
 <div id="pg-analyse" class="pg">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
     <div><h1 style="font-family:'Playfair Display',serif;font-size:20px;">Analyse avancée</h1><p style="color:var(--muted);font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px;">Scores de diversification · Frais TER cachés</p></div>
+
+<!-- Synthèse patrimoniale locale (sans API) -->
+<div class="card mb" id="card-marche-resume" style="border-left:3px solid var(--blue);">
+  <div class="chd" style="justify-content:space-between;">
+    <span>&#128202; Synthèse & préconisations <span class="chd-sub">Calculé localement · Corrélé à vos actifs</span></span>
+    <button class="btn sm" onclick="genererSyntheseLocale()" style="font-size:11px;">&#8635; Recalculer</button>
+  </div>
+  <div id="marche-resume-content" style="font-size:12px;color:var(--muted);line-height:1.7;min-height:80px;">
+    <div style="text-align:center;padding:16px;color:var(--muted);">Chargement de la synthèse...</div>
+  </div>
+  <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);text-align:center;">
+    <button class="btn" onclick="exporterRapportMensuel()" style="background:var(--gold);color:#1a1a2e;font-weight:700;font-size:11px;">📋 Analyse complète via Claude.ai</button>
+  </div>
+</div>
   </div>
 
   <!-- Score diversification -->
@@ -2296,6 +2330,18 @@ body {
     </div>
   </div>
 
+  <!-- Allocation cible vs réelle -->
+  <div class="card mb" id="card-allocation" style="border-left:3px solid #d4a853;">
+    <div class="chd" style="justify-content:space-between;align-items:center;">
+      <span>🎯 Allocation cible vs réelle
+        <span class="chd-sub">Définissez vos cibles · Vesta calcule l'écart à rééquilibrer</span>
+      </span>
+      <button class="btn gh sm" onclick="resetAllocCibles()" style="font-size:10px;">↺ Réinit</button>
+    </div>
+    <div id="alloc-content" style="min-height:60px;"></div>
+  </div>
+
+
   <!-- Plan de versements mensuel -->\n  <div class="accordion-item" style="border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;overflow:hidden;">
     <button onclick="toggleAccordion('acc-st-plan')" style="width:100%;text-align:left;background:var(--s2);border:none;padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;">
       <div style="flex:1;">
@@ -2430,6 +2476,18 @@ body {
 </div>
 
 <!-- ══════════ OPPORTUNITÉS ══════════ -->
+
+<!-- ══════════ APPRENTISSAGE ══════════ -->
+<div id="pg-apprendre" class="pg">
+  <div style="margin-bottom:18px;">
+    <h1 style="font-family:'Playfair Display',serif;font-size:20px;">🎓 Centre d'apprentissage</h1>
+    <p style="color:var(--muted);font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px;">
+      180 fiches · Bourse · Immobilier · Fiscalité · Transmission · PEA/AV/PER · Livrets & Or
+    </p>
+  </div>
+  <div id="apprentissage-content" style="min-height:200px;"></div>
+</div>
+
 <div id="pg-opportunites" class="pg">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
     <div>
@@ -2765,27 +2823,15 @@ body {
     <div>
       <h1 style="font-family:'Playfair Display',serif;font-size:20px;">📰 Actualités</h1>
       <p style="color:var(--muted);font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px;">
-        Flux en temps réel — S&P500 · MSCI World · Émergents · LMNP · Taux immobiliers · PEA
+        Flux RSS en direct — BFM · Yahoo Finance · Le Figaro · Zonebourse · Immobilier · Or
       </p>
     </div>
     <div class="brow">
       <span id="actu-last-update" style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;"></span>
-      <button class="btn sm" id="btn-refresh-actu">⟳ Actualiser</button>
+      <button class="btn sm" id="btn-refresh-actu" onclick="rafraichirToutesActus()">⟳ Tout actualiser</button>
     </div>
   </div>
-  <!-- Synthèse patrimoniale locale (sans API) -->
-<div class="card mb" id="card-marche-resume" style="border-left:3px solid var(--blue);">
-  <div class="chd" style="justify-content:space-between;">
-    <span>&#128202; Synthèse & préconisations <span class="chd-sub">Calculé localement · Corrélé à vos actifs</span></span>
-    <button class="btn sm" onclick="genererSyntheseLocale()" style="font-size:11px;">&#8635; Recalculer</button>
-  </div>
-  <div id="marche-resume-content" style="font-size:12px;color:var(--muted);line-height:1.7;min-height:80px;">
-    <div style="text-align:center;padding:16px;color:var(--muted);">Chargement de la synthèse...</div>
-  </div>
-  <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);text-align:center;">
-    <button class="btn" onclick="exporterRapportMensuel()" style="background:var(--gold);color:#1a1a2e;font-weight:700;font-size:11px;">📋 Analyse complète via Claude.ai</button>
-  </div>
-</div>
+  
 
 <!-- Veille réglementaire -->
 <div class="card mb" id="card-veille-reglementaire" style="border-left:3px solid var(--red);display:none;">
@@ -6711,6 +6757,19 @@ function showPage(id) {
   document.querySelectorAll('.nb').forEach(function(b){if(b.dataset.page===id)b.classList.add('on');});
   try{sessionStorage.setItem('pwa-last-page',id);}catch(e){}
   if(window.syncPwaBtns) window.syncPwaBtns(id);
+  // ── Hooks de rafraîchissement par page ──
+  setTimeout(function(){
+    try {
+      if (id==='metaux'    && window._renderMetaux) { _renderMetaux(); if(window.fetchCoursMetaux && (!window._coursMetaux||!window._coursMetaux.or)) fetchCoursMetaux(false); }
+      if (id==='retraite'  && window.renderProgressionRetraite) renderProgressionRetraite();
+      if (id==='actu'      && window.initActus) initActus();
+      if (id==='strategie' && window.renderAllocation) renderAllocation();
+      if (id==='analyse'   && window.genererSyntheseLocale) genererSyntheseLocale();
+      if (id==='apprendre' && window.renderApprentissage) renderApprentissage();
+      if (id==='charts'    && window.renderCharts) renderCharts();
+      if ((id==='enveloppes'||id==='dashboard') && window._injectLiveCours) { _injectLiveCours(); if(window.mettreAJourCoursAutomatique) mettreAJourCoursAutomatique(false); }
+    } catch(e) {}
+  }, 90);
   // Pousser l'état dans l'historique du navigateur (bouton retour natif mobile)
   try {
     if (!window.history.state || window.history.state.page !== id) {
@@ -6729,7 +6788,7 @@ function showPage(id) {
       dashboard:'Vue d\'ensemble', enveloppes:'Enveloppes', immo:'Immobilier',
       livrets:'Livrets', charts:'Graphiques', analyse:'Analyse',
       fiscalite:'Fiscalité', retraite:'Retraite 2057', strategie:'Stratégie',
-      outils:'Outils', opportunites:'Opportunités', actu:'Actualités',
+      outils:'Outils', apprendre:'Apprendre', opportunites:'Opportunités', actu:'Actualités',
       history:'Historique'
     };
     titleEl.textContent = PAGE_LABELS[id] || id;
@@ -8823,6 +8882,33 @@ function detectGeo(p){
 function addSnapshot(){var t=totalNet(),d=today();var i=S.snapshots.findIndex(function(s){return s.date===d;});if(i>=0)S.snapshots[i].total=t;else S.snapshots.push({date:d,total:t});S.snapshots.sort(function(a,b){return a.date<b.date?-1:1;});saveState();renderLineChart();toast('Snapshot enregistré ✓');}
 function clearSnapshots(){if(!confirm('Effacer ?'))return;S.snapshots=[];saveState();renderLineChart();toast('Effacé');}
 
+
+// ── Snapshot automatique quotidien (courbe vivante) ──────────
+function autoSnapshotQuotidien() {
+  try {
+    var S = window._pState ? window._pState() : null;
+    if (!S) return;
+    if (!S.snapshots) S.snapshots = [];
+    var t = window.totalNet ? totalNet() : (window._cAll ? _cAll().total : 0);
+    if (!t || t <= 0) return;
+    var d = (window.today ? today() : new Date().toISOString().slice(0,10));
+    var i = S.snapshots.findIndex(function(s){ return s.date === d; });
+    if (i >= 0) { S.snapshots[i].total = t; }
+    else {
+      S.snapshots.push({ date: d, total: t });
+      S.snapshots.sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+      if (window._saveState) _saveState();
+      if (window._syncState) _syncState(S);
+    }
+  } catch(e) {}
+}
+window.autoSnapshotQuotidien = autoSnapshotQuotidien;
+
+// Lancer au chargement (après init app)
+window.addEventListener('load', function() {
+  setTimeout(autoSnapshotQuotidien, 2500);
+});
+
 function renderLineChart(){
   var canvas=document.getElementById('c-line');if(!canvas)return;
   var ctx=canvas.getContext('2d'),W=canvas.offsetWidth||800,H=230;
@@ -10669,7 +10755,7 @@ var ACTU_FEEDS = [
     alert_keywords:['crise','récession','faillite','effondrement','record'],
     queries:['économie France bourse investissement lefigaro'],
     sources:['lefigaro.fr']
-  },,
+  },
   {
     id:'figaro_immo', label:'Le Figaro Immobilier', color:'#b22222', icon:'🏠',
     tag:'FigaroImmo',
@@ -10690,7 +10776,6 @@ var ACTU_FEEDS = [
     ],
     sources:['kitco.com','gold.fr','boursorama.com']
   },
-,
   {
     id:'zonebourse', label:'Zonebourse — Marches', color:'#2563eb', icon:'🔵',
     tag:'ZB',
@@ -10885,27 +10970,72 @@ function parseRSSItems(xmlText, max) {
 }
 
 // ── Proxies CORS pour RSS ──────────────────────────────────
-var RSS_PROXIES = [
-  function(u){ return 'https://corsproxy.io/?' + encodeURIComponent(u); },
-  function(u){ return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); },
-  function(u){ return 'https://thingproxy.freeboard.io/fetch/' + u; },
-  function(u){ return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); },
+// Stratégies de récupération RSS (CORS-friendly), par ordre de fiabilité
+var RSS_STRATEGIES = [
+  // 1. rss2json : parse le RSS en JSON, CORS natif, très fiable
+  { kind:'json2', url:function(u){ return 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(u) + '&count=8'; } },
+  // 2. allorigins /get : renvoie { contents: "<xml>" }, CORS natif
+  { kind:'wrapped', url:function(u){ return 'https://api.allorigins.win/get?url=' + encodeURIComponent(u); } },
+  // 3. allorigins /raw : XML brut
+  { kind:'xml', url:function(u){ return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); } },
+  // 4. corsproxy.io (nouveau format ?url=)
+  { kind:'xml', url:function(u){ return 'https://corsproxy.io/?url=' + encodeURIComponent(u); } },
+  // 5. codetabs
+  { kind:'xml', url:function(u){ return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); } },
 ];
 
-// Fetch une URL RSS via proxies en cascade
+// Convertit les items JSON de rss2json en format interne
+function _rss2jsonToItems(data, max) {
+  if (!data || !data.items || !data.items.length) return [];
+  var now = Date.now(), twoMonths = now - 60*24*3600*1000, out = [];
+  data.items.forEach(function(it) {
+    if (out.length >= (max||8)) return;
+    var pd = it.pubDate ? new Date(it.pubDate.replace(' ','T')) : new Date();
+    if (isNaN(pd.getTime())) pd = new Date();
+    if (pd.getTime() < twoMonths) return;
+    var ageDays = Math.floor((now - pd.getTime())/86400000);
+    var ageLabel = ageDays<=0 ? "Aujourd'hui" : ageDays===1 ? "Il y a 1 jour"
+      : ageDays<7 ? "Il y a "+ageDays+" jours" : ageDays<30 ? "Il y a "+Math.floor(ageDays/7)+" sem." : "Il y a "+Math.floor(ageDays/30)+" mois";
+    var src = '';
+    try { src = new URL(it.link).hostname.replace('www.',''); } catch(e){}
+    out.push({ title:(it.title||'').trim(), link:it.link||'#', source:src||'RSS', ageDays:ageDays, ageLabel:ageLabel, dateObj:pd, pubDate:pd.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'}) });
+  });
+  return out;
+}
+
+// Fetch une URL RSS via stratégies en cascade
 async function fetchRSSUrl(rssUrl) {
-  for (var pi = 0; pi < RSS_PROXIES.length; pi++) {
+  for (var si = 0; si < RSS_STRATEGIES.length; si++) {
+    var strat = RSS_STRATEGIES[si];
     try {
       var ctrl = new AbortController();
-      var tid = setTimeout(function(){ ctrl.abort(); }, 8000);
-      var r = await fetch(RSS_PROXIES[pi](rssUrl), { signal: ctrl.signal });
+      var tid = setTimeout(function(){ ctrl.abort(); }, 9000);
+      var r = await fetch(strat.url(rssUrl), { signal: ctrl.signal, headers:{'Accept':'application/json, text/xml, */*'} });
       clearTimeout(tid);
       if (!r.ok) continue;
+      if (strat.kind === 'json2') {
+        var data = await r.json();
+        if (data && data.status === 'ok') {
+          var items = _rss2jsonToItems(data, 8);
+          if (items.length > 0) return items;
+        }
+        continue;
+      }
+      if (strat.kind === 'wrapped') {
+        var wrap = await r.json();
+        var xml = wrap && wrap.contents ? wrap.contents : '';
+        if (xml && xml.length > 50) {
+          var it2 = parseRSSItems(xml, 8);
+          if (it2.length > 0) return it2;
+        }
+        continue;
+      }
+      // kind xml
       var txt = await r.text();
       if (!txt || txt.trim().length < 50) continue;
-      var items = parseRSSItems(txt, 6);
-      if (items && items.length > 0) return items;
-    } catch(e) { /* continuer */ }
+      var it3 = parseRSSItems(txt, 8);
+      if (it3 && it3.length > 0) return it3;
+    } catch(e) { /* strat suivante */ }
   }
   return [];
 }
@@ -10928,6 +11058,28 @@ async function fetchOneFeed(feed) {
   }
   return [];
 }
+
+
+// ── Détection d'actus importantes (alertes mots-clés) ────────
+var _actuAlertes = [];
+function checkActuAlerts(feedId, items) {
+  try {
+    if (!items || !items.length) return;
+    var feed = (typeof ACTU_FEEDS !== 'undefined') ? ACTU_FEEDS.find(function(f){return f && f.id===feedId;}) : null;
+    if (!feed || !feed.alert_keywords || !feed.alert_keywords.length) return;
+    items.forEach(function(it) {
+      var titre = (it.title||'').toLowerCase();
+      feed.alert_keywords.forEach(function(kw) {
+        if (titre.indexOf(kw.toLowerCase()) >= 0) {
+          if (!_actuAlertes.find(function(a){return a.link===it.link;})) {
+            _actuAlertes.push({ feedId:feedId, title:it.title, link:it.link, kw:kw, ts:Date.now() });
+          }
+        }
+      });
+    });
+  } catch(e) {}
+}
+window.checkActuAlerts = checkActuAlerts;
 
 async function renderFeedCard(feedId,forceRefresh){
   if(_actuFeedLoading[feedId])return;
@@ -12267,7 +12419,7 @@ window.addEventListener('popstate', function(e) {
     dashboard:'Vue d\'ensemble', enveloppes:'Enveloppes', immo:'Immobilier',
     livrets:'Livrets', charts:'Graphiques', analyse:'Analyse',
     fiscalite:'Fiscalité', retraite:'Retraite 2057', strategie:'Stratégie',
-    outils:'Outils', opportunites:'Opportunités', actu:'Actualités',
+    outils:'Outils', apprendre:'Apprendre', opportunites:'Opportunités', actu:'Actualités',
     history:'Historique'
   };
   // Si l'état contient une page, naviguer vers elle
@@ -12594,10 +12746,10 @@ document.addEventListener('DOMContentLoaded',function(){
   if(hdr){
     var b=document.createElement('button');
     b.className='btn sm';
-    b.style.cssText='background:linear-gradient(135deg,#5b8dee,#9b72cf);color:#fff;font-size:11px;';
-    b.textContent='IA';
-    b.title='Analyse IA de votre patrimoine';
-    b.addEventListener('click',function(){ ouvrirModalIA(); });
+    b.style.cssText='background:linear-gradient(135deg,#d4a853,#c9a84c);color:#1a1a2e;font-size:11px;font-weight:700;';
+    b.textContent='📋 Claude.ai';
+    b.title='Exporter mon bilan pour analyse via Claude.ai';
+    b.addEventListener('click',function(){ if(window.exporterRapportMensuel) exporterRapportMensuel(); });
     hdr.insertBefore(b,hdr.firstChild);
   }
 });
@@ -13579,6 +13731,8 @@ var IA_PROVIDERS = {
 
 // ── Ouvrir le modal IA sans lancer l'analyse automatiquement ──
 function ouvrirModalIA() {
+  // ── Chat IA API désactivé — redirige vers l'export Claude.ai ──
+  if (window.exporterRapportMensuel) { exporterRapportMensuel(); return; }
   var ov = document.getElementById('ov-ia');
   if (!ov) return;
 
@@ -13838,8 +13992,13 @@ function getActiveProvider() {
 }
 
 async function callClaudeIA(userMsg, isFirst) {
-  // Garantir _iaConversation toujours initialisé
+  // ── IA API désactivée — redirection vers Claude.ai (sans API) ──
   if (!window._iaConversation) window._iaConversation = [];
+  return "💡 Vesta fonctionne désormais **sans API**. Pour une analyse complète de votre patrimoine, "
+    + "utilisez le bouton **📋 Rapport mensuel** : il génère un bilan structuré que vous collez "
+    + "directement dans Claude.ai pour discuter en direct. Cliquez sur « Exporter vers Claude.ai » ci-dessous.";
+  // (ancien appel API conservé mais inatteignable)
+  // eslint-disable-next-line no-unreachable
   var active = getActiveProvider();
   if (!active.key) {
     demanderCleAPI();
@@ -15367,21 +15526,7 @@ function lancerSuiviMensuel() {
 }
 window.lancerSuiviMensuel = lancerSuiviMensuel;
 
-// Bouton suivi mensuel dans le header
-document.addEventListener('DOMContentLoaded', function() {
-  var hdr = document.querySelector('.hdr-right');
-  if (hdr) {
-    var btn = document.createElement('button');
-    btn.className = 'btn gh sm';
-    btn.style.cssText = 'font-size:10px;flex-shrink:0;';
-    btn.textContent = '📋 Suivi mensuel';
-    btn.title = 'Mise à jour guidée par Vesta';
-    btn.addEventListener('click', function() { lancerSuiviMensuel(); });
-    // Insert before IA button
-    var iaBtn = hdr.querySelector('button[title*="patrimonial"]') || hdr.firstChild;
-    hdr.insertBefore(btn, hdr.firstChild);
-  }
-});
+// Bouton suivi mensuel retiré du header
 
 // ══════════════════════════════════════════════════════════════
 // 4. IMPORT CSV/PDF — Lecture et mise à jour automatique
@@ -15552,7 +15697,7 @@ async function fetchPrixTicker(ticker) {
   try {
     var cacheKey = 'prix-cache-' + ticker;
     var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-    if (cached && (Date.now() - cached.ts) < 15 * 60 * 1000) return cached.data;
+    if (cached && (Date.now() - cached.ts) < 90 * 1000) return cached.data;
   } catch(e) {}
 
   var known = KNOWN_TICKERS[ticker];
@@ -15585,7 +15730,10 @@ async function fetchPrixTicker(ticker) {
           var name  = (known && known.name)  || meta.longName || meta.shortName || resolvedTicker;
           var label = (known && known.label) || name;
           var note  = (known && known.note)  || '';
-          var ret = { price:price, currency:meta.currency||'EUR', name:name, label:label, note:note, isPEG:false, source:'Yahoo Finance' };
+          // Variation du jour
+          var prevClose = parseFloat(meta.chartPreviousClose || meta.previousClose || meta.regularMarketPreviousClose || 0);
+          var changePct = (prevClose > 0) ? ((price - prevClose) / prevClose * 100) : null;
+          var ret = { price:price, currency:meta.currency||'EUR', name:name, label:label, note:note, isPEG:false, source:'Yahoo Finance', changePct:changePct, prevClose:prevClose, liveTs:Date.now() };
           try { localStorage.setItem('prix-cache-' + ticker, JSON.stringify({data:ret, ts:Date.now()})); } catch(e) {}
           return ret;
         }
@@ -15922,10 +16070,37 @@ async function fetchPrixISIN(isin) {
   return null;
 }
 
+
+// ── Affichage variation du jour + indicateur LIVE par ligne ──
+function _injectLiveCours() {
+  var S = window._pState ? window._pState() : null;
+  if (!S || !S.positions) return;
+  document.querySelectorAll('.inline-cours[data-pid]').forEach(function(cell) {
+    var p = S.positions.find(function(x){ return x.id === cell.dataset.pid; });
+    if (!p) return;
+    // Retirer l'ancien badge
+    var old = cell.querySelector('.live-var');
+    if (old) old.remove();
+    if (typeof p._dayPct !== 'number') return;
+    var pct = p._dayPct;
+    var col = pct > 0.05 ? 'var(--green)' : (pct < -0.05 ? 'var(--red)' : 'var(--muted)');
+    var arrow = pct > 0.05 ? '▲' : (pct < -0.05 ? '▼' : '•');
+    var fresh = p._liveTs && (Date.now() - p._liveTs) < 3*60*1000;
+    var badge = document.createElement('span');
+    badge.className = 'live-var';
+    badge.style.cssText = 'display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-size:9px;font-weight:700;color:' + col + ';font-family:JetBrains Mono,monospace;white-space:nowrap;';
+    badge.innerHTML = (fresh ? '<span class="live-dot" style="width:5px;height:5px;border-radius:50%;background:' + col + ';display:inline-block;animation:livePulse 1.6s infinite;"></span>' : '')
+      + arrow + ' ' + (pct>0?'+':'') + pct.toFixed(2) + '%';
+    badge.title = 'Variation du jour · ' + (p._liveSource||'Yahoo') + (p._liveTs ? ' · ' + new Date(p._liveTs).toLocaleTimeString('fr-FR').slice(0,5) : '');
+    cell.appendChild(badge);
+  });
+}
+window._injectLiveCours = _injectLiveCours;
+
 async function mettreAJourCoursAutomatique(showToast) {
   var S = window._pState ? window._pState() : null;
   if (!S || !S.positions || !S.positions.length) return;
-  if (Date.now() - _lastPriceUpdate < 30*60*1000 && !showToast) return;
+  if (Date.now() - _lastPriceUpdate < 60*1000 && !showToast) return;
 
   var updated=0, errors=0;
   var promises = S.positions.map(async function(p) {
@@ -15991,7 +16166,11 @@ async function mettreAJourCoursAutomatique(showToast) {
     if (result && result.price > 0) {
       var oldPrice = p.price;
       p.price = Math.round(result.price * 100) / 100;
+      if (typeof result.changePct === 'number') p._dayPct = result.changePct;
+      p._liveTs = Date.now();
+      p._liveSource = result.source || '';
       if (Math.abs(p.price - oldPrice) > 0.001) updated++;
+      else updated++; // compter aussi comme rafraîchi pour l'indicateur live
     } else {
       errors++;
     }
@@ -16006,8 +16185,10 @@ async function mettreAJourCoursAutomatique(showToast) {
   if (updated > 0) {
     if (window._saveState) window._saveState();
     if (window._renderAll) window._renderAll();
-    if (showToast && window._toast) window._toast('📈 ' + updated + ' cours mis à jour');
+    if (window.renderAll) renderAll();
   }
+  setTimeout(_injectLiveCours, 150);
+  if (updated > 0 && showToast && window._toast) window._toast('📈 ' + updated + ' cours actualisés en temps réel');
   if (showToast && updated === 0) {
     if (window._toast) window._toast(errors > 0 ? '⚠️ Impossible de récupérer les cours' : '✓ Cours déjà à jour');
   }
@@ -16019,8 +16200,8 @@ window.mettreAJourCoursAutomatique = mettreAJourCoursAutomatique;
 document.addEventListener('DOMContentLoaded', function() {
   // Initial load after 3s (let app initialize)
   setTimeout(function() { mettreAJourCoursAutomatique(false); }, 3000);
-  // Every 30 min
-  setInterval(function() { mettreAJourCoursAutomatique(false); }, 30*60*1000);
+  // Toutes les 90s — temps réel
+  setInterval(function() { mettreAJourCoursAutomatique(false); }, 90*1000);
 });
 
 // Bouton refresh cours dans le header
@@ -16567,7 +16748,7 @@ function startMetalAutoRefresh() {
   if (_metalRefreshInterval) return; // déjà actif
   _metalRefreshInterval = setInterval(function() {
     fetchCoursMetaux(false); // silencieux
-  }, 5 * 60 * 1000); // toutes les 5 minutes
+  }, 60 * 1000); // toutes les 60s — indexation temps réel
 }
 
 async function fetchCoursMetaux(showStatus) {
@@ -16575,6 +16756,20 @@ async function fetchCoursMetaux(showStatus) {
   if (showStatus !== false && statusEl) {
     statusEl.textContent = '⏳ Actualisation...';
     statusEl.style.color = 'var(--muted)';
+  }
+
+  // ── Charger le cache persistant (dernière valeur connue) ──
+  if (!_coursMetaux.or) {
+    try {
+      var cached = JSON.parse(localStorage.getItem('vesta-cours-metaux') || 'null');
+      if (cached && cached.or) {
+        _coursMetaux.or = cached.or;
+        _coursMetaux.argent = cached.argent;
+        _coursMetaux.ts = cached.ts;
+        _coursMetaux.source = (cached.source || '') + ' (cache)';
+        _updateCoursUI();
+      }
+    } catch(e) {}
   }
 
   var OZ = 31.1035;
@@ -16646,6 +16841,8 @@ async function fetchCoursMetaux(showStatus) {
     _coursMetaux.argent = agEur;
     _coursMetaux.ts     = Date.now();
     _coursMetaux.source = source;
+    // Persister le cache
+    try { localStorage.setItem('vesta-cours-metaux', JSON.stringify({or:orEur,argent:agEur,ts:Date.now(),source:source})); } catch(e) {}
   } else if (!_coursMetaux.or) {
     // Dernier recours : cours approximatif
     _coursMetaux.or     = 3900;
@@ -16666,6 +16863,13 @@ async function fetchCoursMetaux(showStatus) {
       var mm = ts.getMinutes().toString().padStart(2,'0');
       statusEl.textContent = '✅ ' + hh + ':' + mm + ' · ' + (_coursMetaux.source || '');
       statusEl.style.color = 'var(--green)';
+    } else if (_coursMetaux.or && _coursMetaux.ts) {
+      // Sources indisponibles → afficher la dernière valeur connue
+      var dts = new Date(_coursMetaux.ts);
+      var dd = dts.toLocaleDateString('fr-FR', {day:'2-digit',month:'2-digit'});
+      var dhh = dts.getHours().toString().padStart(2,'0') + ':' + dts.getMinutes().toString().padStart(2,'0');
+      statusEl.textContent = '⚠ Dernier cours connu : ' + dd + ' ' + dhh;
+      statusEl.style.color = 'var(--gold)';
     } else {
       statusEl.textContent = '⚠️ Cours non disponible (estimation)';
       statusEl.style.color = 'var(--red)';
@@ -19638,15 +19842,7 @@ document.addEventListener('DOMContentLoaded', function() {
     btnP.addEventListener('click', ouvrirLecteurPdf);
     hdr.insertBefore(btnP, hdr.firstChild);
 
-    // Académie patrimoniale
-    var btnAc = document.createElement('button');
-    btnAc.className = 'btn gh sm';
-    btnAc.id = 'btn-academie';
-    btnAc.style.cssText = 'font-size:11px;flex-shrink:0;';
-    btnAc.title = 'Académie patrimoniale - mini-cours';
-    btnAc.textContent = '📚';
-    btnAc.addEventListener('click', ouvrirAcademie);
-    hdr.insertBefore(btnAc, hdr.firstChild);
+    // Académie patrimoniale — désormais intégrée à l'onglet Apprendre (bouton header retiré)
 
     // Export PDF rapport
     var btnPdfExp = document.createElement('button');
@@ -21322,6 +21518,17 @@ window.genererQuittancePDF = genererQuittancePDF;
 
 
 
+} catch(e) {
+        console.warn('[showPage dispatcher]', id, e);
+      }
+    }, 220);
+  };
+})();
+</script>
+
+
+<script>
+// ═══ FONCTIONS EXPORT & ALLOCATION (script indépendant) ═══
 // ── Export contexte Vesta pour Claude.ai ─────────────────────
 function exporterContexteClaude() {
   var S = window._pState ? window._pState() : null;
@@ -21575,23 +21782,529 @@ function genererSyntheseLocale() {
 window.genererSyntheseLocale = genererSyntheseLocale;
 
 // Auto-générer au chargement de l'onglet actu
-(function(){
-  var _origInitActus = window.initActus;
-  window.initActus = function() {
-    if (_origInitActus) _origInitActus();
-    setTimeout(genererSyntheseLocale, 300);
+window.initActus = function() {
+  try {
+    // 1. Construire la grille si besoin
+    if (!_actuGridBuilt && typeof renderActuGrid === 'function') renderActuGrid();
+    // 2. Charger chaque feed (RSS temps réel)
+    if (typeof ACTU_FEEDS !== 'undefined' && typeof renderFeedCard === 'function') {
+      ACTU_FEEDS.forEach(function(f, i) {
+        setTimeout(function(){ renderFeedCard(f.id, false); }, i * 150);
+      });
+    }
+  } catch(e) { console.warn('[initActus]', e); }
+};
+window.rafraichirToutesActus = function() {
+  try {
+    if (typeof ACTU_FEEDS !== 'undefined') {
+      ACTU_FEEDS.forEach(function(f, i) {
+        _actuFeedLoading[f.id] = false;
+        delete _actuFeedCache[f.id];
+        setTimeout(function(){ renderFeedCard(f.id, true); }, i * 150);
+      });
+    }
+    if (window._toast) window._toast('🔄 Actualisation des actus...');
+  } catch(e) {}
+};
+
+
+
+
+// ══════════════════════════════════════════════════
+// ALLOCATION CIBLE vs RÉELLE — rééquilibrage
+// ══════════════════════════════════════════════════
+var ALLOC_CIBLES_DEFAULT = {
+  actions:  50,  // ETF/UC actions (PEA, CTO, AV UC)
+  immo:     20,  // Immobilier net
+  or:       10,  // Métaux + Or ETC
+  securise: 20,  // Livrets + Fonds euros
+};
+
+function _getAllocCibles() {
+  try {
+    var c = JSON.parse(localStorage.getItem('vesta-alloc-cibles') || 'null');
+    if (c && typeof c.actions === 'number') return c;
+  } catch(e) {}
+  return Object.assign({}, ALLOC_CIBLES_DEFAULT);
+}
+
+function _saveAllocCibles(cibles) {
+  try { localStorage.setItem('vesta-alloc-cibles', JSON.stringify(cibles)); } catch(e) {}
+}
+
+function resetAllocCibles() {
+  _saveAllocCibles(Object.assign({}, ALLOC_CIBLES_DEFAULT));
+  renderAllocation();
+  if (window._toast) window._toast('Cibles réinitialisées');
+}
+window.resetAllocCibles = resetAllocCibles;
+
+function majAllocCible(cls, val) {
+  var cibles = _getAllocCibles();
+  cibles[cls] = Math.max(0, Math.min(100, parseInt(val) || 0));
+  _saveAllocCibles(cibles);
+  renderAllocation();
+}
+window.majAllocCible = majAllocCible;
+
+function renderAllocation() {
+  var el = document.getElementById('alloc-content');
+  if (!el) return;
+  var c = window._cAll ? window._cAll() : {};
+  var S = window._pState ? window._pState() : null;
+  if (!S) return;
+  var OZ = 31.1035;
+
+  // Répartition réelle par classe
+  var actionsVal = 0, orEtcVal = 0, feVal = 0;
+  (S.positions||[]).forEach(function(p){
+    var v = window.posVal ? posVal(p) : ((p.qty||0)*(p.price||p.pru||0));
+    if (p.subtype === 'Or ETC') orEtcVal += v;
+    else if (p.subtype === 'Fonds euros') feVal += v;
+    else actionsVal += v;
+  });
+  var metauxPhys = c.metauxT || 0;
+  var orTotal = orEtcVal + metauxPhys;
+  var immoVal = (c.immoNet||0) + (c.rpNet||0);
+  var securiseVal = (c.livT||0) + feVal;
+
+  var reel = { actions: actionsVal, immo: immoVal, or: orTotal, securise: securiseVal };
+  var total = reel.actions + reel.immo + reel.or + reel.securise;
+  if (total <= 0) {
+    el.innerHTML = '<div style="color:var(--muted);font-size:11px;padding:16px 0;text-align:center;">Ajoutez des actifs pour voir votre allocation.</div>';
+    return;
+  }
+
+  var cibles = _getAllocCibles();
+  var meta = {
+    actions:  { label:'📈 Actions / ETF',    color:'#d4a853' },
+    immo:     { label:'🏘 Immobilier net',    color:'#9b72cf' },
+    or:       { label:'🥇 Or & Métaux',       color:'#c9a84c' },
+    securise: { label:'🛡️ Sécurisé (livrets)', color:'#52c97a' },
   };
-})();
 
+  var html = '<div style="font-size:10px;color:var(--muted);margin-bottom:12px;">Total investi : <b style="color:var(--text);">' + Math.round(total).toLocaleString('fr') + ' €</b> · Cible totale doit faire 100%</div>';
 
+  var sommeCibles = cibles.actions + cibles.immo + cibles.or + cibles.securise;
 
-} catch(e) {
-        console.warn('[showPage dispatcher]', id, e);
-      }
-    }, 220);
-  };
-})();
+  ['actions','immo','or','securise'].forEach(function(cls) {
+    var m = meta[cls];
+    var valReel = reel[cls];
+    var pctReel = total > 0 ? (valReel/total*100) : 0;
+    var pctCible = cibles[cls];
+    var cibleEur = total * pctCible / 100;
+    var ecart = cibleEur - valReel; // + = il manque, - = trop
+
+    html += '<div style="margin-bottom:14px;">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">';
+    html += '<span style="font-size:12px;font-weight:600;">' + m.label + '</span>';
+    html += '<span style="font-size:10px;color:var(--muted);">Cible : <input type="number" value="' + pctCible + '" min="0" max="100" onchange="majAllocCible(\'' + cls + '\',this.value)" style="width:48px;text-align:right;font-size:11px;padding:2px 4px;"> %</span>';
+    html += '</div>';
+
+    // Double barre : réelle (pleine) + marqueur cible
+    html += '<div style="position:relative;height:18px;background:var(--bd);border-radius:9px;overflow:hidden;">';
+    html += '<div style="height:100%;width:' + Math.min(100,pctReel) + '%;background:' + m.color + ';border-radius:9px;transition:width .5s;"></div>';
+    // Marqueur cible
+    html += '<div style="position:absolute;top:-2px;bottom:-2px;left:' + Math.min(100,pctCible) + '%;width:2px;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.5);"></div>';
+    html += '</div>';
+
+    // Ligne détail
+    html += '<div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:3px;">';
+    html += '<span>' + pctReel.toFixed(1) + '% réel · ' + Math.round(valReel).toLocaleString('fr') + ' €</span>';
+    if (Math.abs(ecart) >= total*0.01) {
+      var col = ecart > 0 ? 'var(--green)' : 'var(--gold)';
+      var txt = ecart > 0 ? '↑ investir ' + Math.round(ecart).toLocaleString('fr') + ' €' : '↓ alléger ' + Math.round(-ecart).toLocaleString('fr') + ' €';
+      html += '<span style="color:' + col + ';font-weight:600;">' + txt + '</span>';
+    } else {
+      html += '<span style="color:var(--green);">✅ équilibré</span>';
+    }
+    html += '</div></div>';
+  });
+
+  // Alerte si cibles ≠ 100%
+  if (sommeCibles !== 100) {
+    html += '<div style="background:rgba(224,122,91,0.1);border:1px solid #e07a5b44;border-radius:6px;padding:8px 10px;font-size:10px;color:#e07a5b;margin-top:4px;">⚠️ Vos cibles totalisent ' + sommeCibles + '% (devrait faire 100%). Ajustez pour un calcul juste.</div>';
+  }
+
+  // Conseil rééquilibrage
+  var manque = [];
+  ['actions','immo','or','securise'].forEach(function(cls){
+    var ecart = total*cibles[cls]/100 - reel[cls];
+    if (ecart > total*0.03) manque.push(meta[cls].label.replace(/^\S+\s/,'') + ' (+' + Math.round(ecart).toLocaleString('fr') + '€)');
+  });
+  if (manque.length) {
+    html += '<div style="background:rgba(212,168,83,0.08);border:1px solid var(--gold)33;border-radius:6px;padding:8px 10px;font-size:10px;color:var(--text);margin-top:8px;">💡 Pour rééquilibrer vers vos cibles : renforcer ' + manque.join(', ') + '.</div>';
+  }
+
+  el.innerHTML = html;
+}
+window.renderAllocation = renderAllocation;
 </script>
 
+<script>
+var LEARN_MODULES = {
+  bourse: { emoji:'📈', label:`Bourse & Marchés`, color:'#d4a853', fiches:[
+    {t:`Qu'est-ce qu'une action ?`,c:`Une action est une part de propriété d'une entreprise cotée. En l'achetant, vous devenez actionnaire et avez droit à une fraction des bénéfices (dividendes) et du capital. Sa valeur monte ou baisse selon l'offre, la demande et les résultats de l'entreprise.`,lvl:`Débutant`},
+    {t:`Qu'est-ce qu'un ETF ?`,c:`Un ETF (Exchange Traded Fund) ou tracker est un fonds coté en bourse qui réplique un indice (ex. S&P 500, MSCI World). Il permet d'investir dans des centaines d'entreprises en un seul achat, avec des frais très bas (0,07% à 0,30%/an). C'est l'outil privilégié de l'investisseur long terme.`,lvl:`Débutant`},
+    {t:`Indice boursier`,c:`Un indice mesure la performance moyenne d'un panier d'actions. Le CAC 40 suit les 40 plus grandes entreprises françaises, le S&P 500 les 500 plus grandes américaines, le MSCI World ~1 500 entreprises de 23 pays développés. Investir sur un indice = diversification instantanée.`,lvl:`Débutant`},
+    {t:`Dividende`,c:`Le dividende est la part du bénéfice qu'une entreprise reverse à ses actionnaires, généralement une fois par an. Toutes les entreprises n'en versent pas : les sociétés en forte croissance préfèrent souvent réinvestir. Un ETF capitalisant réinvestit automatiquement les dividendes.`,lvl:`Débutant`},
+    {t:`Capitalisant vs distribuant`,c:`Un ETF distribuant verse les dividendes sur votre compte ; un ETF capitalisant (Acc) les réinvestit automatiquement dans le fonds. Pour un PEA long terme, le capitalisant est souvent préféré : effet boule de neige et pas de fiscalité tant qu'on ne retire pas.`,lvl:`Intermédiaire`},
+    {t:`Les intérêts composés`,c:`Réinvestir ses gains génère des gains sur les gains : c'est l'effet le plus puissant en investissement. 10 000€ à 8%/an deviennent ~21 600€ en 10 ans, ~100 600€ en 30 ans. Le temps est votre meilleur allié — commencer tôt change tout.`,lvl:`Débutant`},
+    {t:`DCA — investissement programmé`,c:`Le Dollar Cost Averaging consiste à investir une somme fixe à intervalle régulier (ex. 150€/mois), quelle que soit la bourse. Avantage : on lisse le prix d'achat, on évite de « timer » le marché et on investit avec discipline, sans émotion.`,lvl:`Débutant`},
+    {t:`Volatilité`,c:`La volatilité mesure l'ampleur des variations de prix. Une action volatile monte et descend fortement. Sur le long terme, la volatilité n'est pas un risque si on ne vend pas : les marchés actions montent historiquement ~7-8%/an malgré les crises.`,lvl:`Intermédiaire`},
+    {t:`Diversification`,c:`Ne pas mettre tous ses œufs dans le même panier : répartir entre secteurs, pays et classes d'actifs réduit le risque. Un ETF World diversifie déjà géographiquement. Ajouter obligations, immobilier et or complète la diversification.`,lvl:`Débutant`},
+    {t:`PER (Price Earnings Ratio)`,c:`Le PER = cours de l'action ÷ bénéfice par action. Il indique combien d'années de bénéfices on paie. Un PER de 15 est moyen, <15 peut signaler une sous-évaluation, >25 une valorisation élevée. À comparer au secteur et à la croissance.`,lvl:`Intermédiaire`},
+    {t:`Capitalisation boursière`,c:`C'est la valeur totale d'une entreprise en bourse = nombre d'actions × cours. Large caps (>10 Md€) = entreprises établies et stables ; mid caps (2-10 Md€) ; small caps (<2 Md€) = plus risquées mais potentiel de croissance plus fort.`,lvl:`Intermédiaire`},
+    {t:`Marché haussier / baissier`,c:`Un marché haussier (bull market) monte durablement ; un marché baissier (bear market) baisse de plus de 20%. Les cycles alternent. Historiquement les phases haussières durent plus longtemps que les baissières — d'où l'intérêt de rester investi.`,lvl:`Débutant`},
+    {t:`Ordre au marché vs à cours limité`,c:`Un ordre au marché s'exécute immédiatement au meilleur prix disponible. Un ordre à cours limité ne s'exécute que si le prix atteint votre seuil. Pour les ETF liquides, l'ordre au marché suffit ; le cours limité protège sur les titres peu liquides.`,lvl:`Intermédiaire`},
+    {t:`Frais de courtage`,c:`Chaque achat/vente entraîne des frais. Les courtiers en ligne (BoursoBank, Trade Republic, Bourse Direct) facturent souvent 0 à 1€ par ordre sur ETF. Des frais élevés rognent la performance : privilégiez un courtier low-cost.`,lvl:`Débutant`},
+    {t:`TER — frais d'un ETF`,c:`Le Total Expense Ratio est le frais annuel d'un ETF, prélevé automatiquement. Un TER de 0,20% coûte 20€/an pour 10 000€ investis. Sur 30 ans, la différence entre 0,10% et 0,50% représente des milliers d'euros : chaque dixième compte.`,lvl:`Intermédiaire`},
+    {t:`MSCI World`,c:`Indice de ~1 500 grandes entreprises de 23 pays développés, pondéré ~70% USA. C'est le cœur de portefeuille de nombreux investisseurs passifs : une seule ligne pour une diversification mondiale. Limite : peu exposé aux pays émergents.`,lvl:`Intermédiaire`},
+    {t:`S&P 500`,c:`Indice des 500 plus grandes entreprises américaines (Apple, Microsoft, Nvidia...). Performance historique ~10%/an sur le long terme. Très concentré sur la tech. Accessible en PEA via des ETF synthétiques (ex. ESE, PE500).`,lvl:`Intermédiaire`},
+    {t:`ETF synthétique vs physique`,c:`Un ETF physique détient réellement les actions de l'indice. Un ETF synthétique réplique l'indice via un contrat d'échange (swap) — cela permet de loger des actions américaines dans un PEA. Risque de contrepartie faible mais existant.`,lvl:`Avancé`},
+    {t:`Krach boursier`,c:`Chute brutale et rapide des marchés (ex. 2008, mars 2020). Effrayant mais historiquement suivi de rebonds. L'erreur classique est de vendre en panique au plus bas. Garder son cap et continuer d'investir pendant les baisses est souvent gagnant.`,lvl:`Intermédiaire`},
+    {t:`Horizon d'investissement`,c:`Durée pendant laquelle vous laissez votre argent investi. Actions = minimum 5-8 ans recommandés pour absorber la volatilité. Plus l'horizon est long, plus le risque de perte diminue statistiquement. Pour la retraite 2057, l'horizon est idéal.`,lvl:`Débutant`},
+    {t:`Obligations`,c:`Une obligation est un prêt à un État ou une entreprise, qui verse un intérêt (coupon). Moins risquée que les actions mais rendement plus faible. Elle sert à sécuriser une partie du portefeuille, surtout à l'approche d'un objectif.`,lvl:`Intermédiaire`},
+    {t:`Allocation d'actifs`,c:`Répartition de votre capital entre actions, obligations, immobilier, liquidités. C'est LE déterminant principal de la performance et du risque. Règle courante : % actions ≈ 100 moins votre âge (à adapter selon votre profil et horizon).`,lvl:`Intermédiaire`},
+    {t:`Profil de risque`,c:`Votre capacité (financière) et votre tolérance (psychologique) à encaisser des pertes. Un profil offensif vise la croissance via les actions ; un profil prudent privilégie la sécurité. Être honnête avec soi évite de vendre en panique.`,lvl:`Débutant`},
+    {t:`Rééquilibrage`,c:`Avec le temps, les proportions de votre portefeuille dérivent (les actions montent plus vite). Rééquilibrer = revendre ce qui a trop monté pour racheter ce qui a baissé, afin de revenir à votre allocation cible. À faire 1 fois/an.`,lvl:`Avancé`},
+    {t:`Growth vs Value`,c:`Growth = entreprises en forte croissance (tech), chères mais à fort potentiel. Value = entreprises sous-évaluées, matures, souvent avec dividendes. Les deux styles alternent dans le temps ; un ETF World contient les deux.`,lvl:`Avancé`},
+    {t:`Effet de levier`,c:`Investir avec de l'argent emprunté ou des produits dérivés amplifie gains ET pertes. Les ETF à levier (x2, x3) sont réservés au court terme et aux experts : sur le long terme, ils détruisent de la valeur. À éviter pour l'épargne retraite.`,lvl:`Avancé`},
+    {t:`Bulle spéculative`,c:`Hausse irrationnelle d'un actif déconnectée de sa valeur réelle (ex. dot-com 2000, crypto 2021), suivie d'un krach. Signaux : euphorie générale, « cette fois c'est différent », endettement massif. La prudence s'impose quand tout le monde est euphorique.`,lvl:`Intermédiaire`},
+    {t:`Stock picking vs gestion passive`,c:`Le stock picking = choisir soi-même ses actions pour battre le marché. La gestion passive = suivre un indice via ETF. Les études montrent que >80% des gérants actifs sous-performent leur indice sur 10 ans : la gestion passive gagne souvent.`,lvl:`Intermédiaire`},
+    {t:`Market timing`,c:`Tenter d'acheter au plus bas et vendre au plus haut. En pratique quasi impossible à réussir régulièrement. Rater les 10 meilleurs jours de bourse sur 20 ans peut diviser la performance par deux. Rester investi bat le timing.`,lvl:`Intermédiaire`},
+    {t:`Psychologie de l'investisseur`,c:`Vos pires ennemis sont la peur (vendre en bas) et l'avidité (acheter en haut). Avoir une stratégie écrite, automatiser ses versements (DCA) et ignorer le bruit médiatique protègent de ces biais. La discipline bat l'intelligence en bourse.`,lvl:`Débutant`}
+  ]},
+  immo: { emoji:'🏘', label:`Immobilier & LMNP`, color:'#9b72cf', fiches:[
+    {t:`Investissement locatif`,c:`Acheter un bien pour le louer et percevoir des loyers. Objectifs : revenus complémentaires, constitution de patrimoine via l'effet de levier du crédit, et préparation de la retraite. Le locataire rembourse en partie votre emprunt.`,lvl:`Débutant`},
+    {t:`Effet de levier du crédit`,c:`La banque finance votre achat immobilier, et le loyer rembourse le crédit. Vous vous constituez un patrimoine avec peu d'apport. Avec des taux maîtrisés, c'est l'un des rares moyens d'investir « avec l'argent des autres ».`,lvl:`Débutant`},
+    {t:`Rendement locatif brut`,c:`Loyer annuel ÷ prix d'achat × 100. Un T2 à 90 000€ loué 560€/mois = 6 720€/an soit 7,5% brut. C'est un premier indicateur, mais il ignore les charges, la fiscalité et la vacance : voir le rendement net.`,lvl:`Débutant`},
+    {t:`Rendement net`,c:`Rendement après charges (taxe foncière, copropriété, assurance, gestion, travaux) mais avant impôt. Il reflète mieux la rentabilité réelle. Un brut de 7% tombe souvent à 4-5% net. Le rendement net-net intègre en plus la fiscalité.`,lvl:`Intermédiaire`},
+    {t:`Cash-flow`,c:`Différence entre les loyers encaissés et toutes les sorties (crédit, charges, impôts). Positif = le bien s'autofinance et génère un surplus. Négatif = vous devez compléter chaque mois. Un cash-flow négatif reste acceptable s'il construit du patrimoine.`,lvl:`Intermédiaire`},
+    {t:`LMNP — statut`,c:`Loueur en Meublé Non Professionnel : louer un logement meublé en tant que particulier. Statut fiscal très avantageux grâce à l'amortissement, qui permet souvent de ne payer aucun impôt sur les loyers pendant des années.`,lvl:`Intermédiaire`},
+    {t:`LMNP — amortissement`,c:`En meublé au régime réel, on déduit chaque année une fraction de la valeur du bien et du mobilier (hors terrain) des loyers imposables. Cet « amortissement comptable » réduit fortement, voire annule, l'impôt sur les loyers, sans sortie d'argent réelle.`,lvl:`Avancé`},
+    {t:`LMNP micro-BIC vs réel`,c:`Micro-BIC : abattement forfaitaire de 50% sur les loyers, simple mais souvent moins avantageux. Régime réel : on déduit les charges réelles + amortissement, idéal dès qu'il y a un crédit ou des travaux. Le réel nécessite une comptabilité.`,lvl:`Avancé`},
+    {t:`Location nue vs meublée`,c:`Nue : bail de 3 ans, revenus fonciers, fiscalité souvent lourde. Meublée (LMNP) : bail d'1 an, revenus BIC, amortissement possible, fiscalité allégée. Le meublé offre plus de souplesse et d'optimisation, au prix d'un peu plus de gestion.`,lvl:`Intermédiaire`},
+    {t:`Revenus fonciers`,c:`Loyers issus d'une location nue. Imposés au barème de l'impôt sur le revenu + 17,2% de prélèvements sociaux. Régime micro-foncier (abattement 30%) si <15 000€/an, ou régime réel pour déduire les charges et intérêts d'emprunt.`,lvl:`Intermédiaire`},
+    {t:`Taxe foncière`,c:`Impôt local annuel payé par le propriétaire, basé sur la valeur locative cadastrale. Variable selon la commune (souvent 1 à 2 mois de loyer). À budgéter dans le calcul de rentabilité. Elle augmente régulièrement.`,lvl:`Débutant`},
+    {t:`DPE — Diagnostic de Performance Énergétique`,c:`Classe un logement de A (économe) à G (passoire). Depuis 2025-2028, les logements G puis F puis E sont progressivement interdits à la location. Un mauvais DPE impose des travaux de rénovation énergétique ou empêche de louer.`,lvl:`Intermédiaire`},
+    {t:`Passoire thermique`,c:`Logement classé F ou G au DPE. Interdiction de louer les G en 2025, F en 2028, E en 2034. Anticiper les travaux (isolation, chauffage, VMC) est crucial pour continuer à louer. Les dépenses sont déductibles en LMNP réel.`,lvl:`Intermédiaire`},
+    {t:`Charges de copropriété`,c:`Dépenses communes d'un immeuble (entretien, ascenseur, gardien, syndic). Réparties entre copropriétaires selon les tantièmes. Une partie est récupérable sur le locataire, l'autre reste à votre charge. À vérifier avant d'acheter.`,lvl:`Débutant`},
+    {t:`Garantie loyers impayés (GLI)`,c:`Assurance qui couvre les loyers non payés et parfois les dégradations. Coût ~2-4% des loyers. Alternative à la caution. Protège votre cash-flow en cas de locataire défaillant. Conditions de solvabilité du locataire exigées.`,lvl:`Intermédiaire`},
+    {t:`Vacance locative`,c:`Période sans locataire, donc sans loyer, mais avec charges et crédit à payer. À anticiper (compter ~1 mois/an). Un bien bien situé et au bon prix se reloue vite. La vacance ronge la rentabilité réelle.`,lvl:`Débutant`},
+    {t:`Plus-value immobilière`,c:`Gain réalisé à la revente. Sur une résidence secondaire ou un locatif, elle est imposée (19% + 17,2% sociaux) avec abattements selon la durée : exonération d'impôt après 22 ans, de prélèvements sociaux après 30 ans. La résidence principale est exonérée.`,lvl:`Avancé`},
+    {t:`Résidence principale`,c:`Votre logement principal. Totalement exonérée de plus-value à la revente. N'est pas un investissement productif (pas de loyer) mais sécurise votre logement et constitue un patrimoine. Souvent le premier achat immobilier.`,lvl:`Débutant`},
+    {t:`SCPI — pierre papier`,c:`Société Civile de Placement Immobilier : vous achetez des parts, la société gère un parc immobilier et vous reverse des loyers (~4-6%/an). Accessible dès quelques centaines d'euros, sans gestion ni crédit obligatoire. Frais d'entrée élevés.`,lvl:`Intermédiaire`},
+    {t:`Déficit foncier`,c:`En location nue au réel, si les charges dépassent les loyers, le déficit s'impute sur votre revenu global (jusqu'à 10 700€/an), réduisant votre impôt. Outil puissant pour les gros travaux. Ne s'applique pas au LMNP.`,lvl:`Avancé`},
+    {t:`Apport personnel`,c:`Somme que vous investissez de votre poche. Un apport de 10% rassure la banque et réduit l'emprunt. Certains investisseurs visent le « 110% » (crédit couvrant aussi les frais) pour préserver leur épargne, si leur dossier le permet.`,lvl:`Débutant`},
+    {t:`Taux d'endettement`,c:`Part de vos revenus consacrée aux crédits, plafonnée à ~35% par les banques. Les loyers perçus sont pris en compte à ~70%. Un bon taux d'endettement préserve votre capacité à emprunter à nouveau pour investir.`,lvl:`Intermédiaire`},
+    {t:`Assurance emprunteur`,c:`Assurance exigée par la banque qui rembourse le crédit en cas de décès, invalidité ou incapacité. Coût négociable et délégable (loi Lemoine : résiliation à tout moment). Peut représenter une part importante du coût total du crédit.`,lvl:`Intermédiaire`},
+    {t:`Frais de notaire`,c:`~7-8% dans l'ancien, ~2-3% dans le neuf. Composés majoritairement de taxes, pas de la rémunération du notaire. À intégrer au plan de financement. Dans l'ancien, ils alourdissent le prix de revient.`,lvl:`Débutant`},
+    {t:`Gestion locative`,c:`Gérer soi-même (gratuit mais chronophage) ou déléguer à une agence (~6-8% des loyers). L'agence s'occupe des locataires, quittances, états des lieux. À arbitrer selon votre temps et votre distance au bien.`,lvl:`Débutant`},
+    {t:`Quittance de loyer`,c:`Document attestant le paiement du loyer, à fournir au locataire sur demande. Mentionne le détail loyer + charges, la période et la date. Obligation du bailleur. Utile comme preuve en cas de litige.`,lvl:`Débutant`},
+    {t:`Révision du loyer (IRL)`,c:`Le loyer peut être révisé une fois par an selon l'Indice de Référence des Loyers publié par l'INSEE, si le bail le prévoit. L'augmentation est plafonnée à l'évolution de l'IRL. Protège le pouvoir d'achat du bailleur sans excès.`,lvl:`Intermédiaire`},
+    {t:`Encadrement des loyers`,c:`Dans certaines zones tendues, le loyer est plafonné à un montant de référence. S'applique à Paris, Lille, Lyon et d'autres. Louer au-dessus expose à des sanctions. À vérifier selon la commune du bien.`,lvl:`Intermédiaire`},
+    {t:`Investir dans sa ville ou à distance`,c:`Investir près de chez soi facilite la gestion et la connaissance du marché. Investir à distance peut offrir de meilleurs rendements (villes moyennes) mais exige confiance en un gestionnaire local. Limoges offre des rendements attractifs.`,lvl:`Intermédiaire`},
+    {t:`Diversifier l'immobilier`,c:`Ne pas concentrer tout son patrimoine sur un seul bien ou une seule ville. Varier types (studio, T2, parking), zones et modes (direct, SCPI) réduit le risque locatif. L'immobilier reste un pilier patrimonial complémentaire des actions.`,lvl:`Intermédiaire`}
+  ]},
+  fiscal: { emoji:'⚖️', label:`Fiscalité`, color:'#52c97a', fiches:[
+    {t:`Barème progressif de l'IR`,c:`L'impôt sur le revenu est calculé par tranches : 0%, 11%, 30%, 41%, 45%. Seule la fraction du revenu dans chaque tranche est taxée à son taux. Votre « TMI » (tranche marginale) est le taux de votre dernière tranche atteinte.`,lvl:`Débutant`},
+    {t:`TMI — Tranche Marginale d'Imposition`,c:`Taux auquel est taxé chaque euro supplémentaire de revenu. Un TMI de 11% signifie qu'un revenu additionnel est imposé à 11%. Elle détermine l'intérêt des déductions (PER) et le choix entre barème et flat tax.`,lvl:`Intermédiaire`},
+    {t:`Quotient familial`,c:`Le revenu imposable est divisé par un nombre de parts (1 pour un célibataire, 2 pour un couple, +0,5 par enfant). Cela réduit l'impôt des familles. L'avantage par demi-part est toutefois plafonné.`,lvl:`Intermédiaire`},
+    {t:`PFU — Flat tax 30%`,c:`Prélèvement Forfaitaire Unique de 30% (12,8% impôt + 17,2% sociaux) sur les revenus du capital : dividendes, intérêts, plus-values. Alternative au barème progressif. Avantageux si votre TMI est ≥30%.`,lvl:`Intermédiaire`},
+    {t:`Prélèvements sociaux 17,2%`,c:`CSG-CRDS appliqués aux revenus du patrimoine et de placement (loyers, plus-values, intérêts). S'ajoutent à l'impôt. Même en exonération d'impôt (ex. PEA >5 ans), les 17,2% restent dus sur les gains.`,lvl:`Intermédiaire`},
+    {t:`Barème vs PFU`,c:`Pour les dividendes et plus-values, on choisit le PFU (30%) ou le barème progressif + 17,2%. Si votre TMI est 0% ou 11%, le barème est souvent plus avantageux (option globale à cocher). À simuler chaque année.`,lvl:`Avancé`},
+    {t:`Revenu fiscal de référence`,c:`Indicateur global de vos revenus utilisé pour l'accès à certaines aides, exonérations et plafonds (LEP, bourses...). Figure sur votre avis d'imposition. Différent du revenu imposable.`,lvl:`Intermédiaire`},
+    {t:`Niche fiscale`,c:`Dispositif légal réduisant l'impôt (dons, emploi à domicile, PER, Pinel...). Les réductions sont plafonnées globalement à 10 000€/an. À utiliser selon sa situation, sans sur-optimiser au détriment de la rentabilité.`,lvl:`Intermédiaire`},
+    {t:`Réduction vs crédit d'impôt`,c:`Une réduction d'impôt diminue l'impôt dû (perdue si vous n'êtes pas imposable). Un crédit d'impôt est remboursé même si vous ne payez pas d'impôt (ex. garde d'enfant, emploi à domicile). Nuance importante.`,lvl:`Intermédiaire`},
+    {t:`Déduction fiscale`,c:`Somme soustraite du revenu imposable AVANT calcul de l'impôt (ex. versements PER). Son avantage dépend de votre TMI : à 30% de TMI, 1 000€ versés économisent 300€ d'impôt. Plus votre TMI est élevé, plus la déduction est intéressante.`,lvl:`Intermédiaire`},
+    {t:`Impôt sur la plus-value mobilière`,c:`Gain sur la vente d'actions/ETF hors PEA : PFU 30% ou barème. Dans un PEA de +5 ans, exonération d'impôt (hors 17,2% sociaux). D'où l'intérêt de loger ses actions dans les bonnes enveloppes.`,lvl:`Intermédiaire`},
+    {t:`Prélèvement à la source`,c:`L'impôt est prélevé directement sur le salaire chaque mois par l'employeur. Le taux est calculé par l'administration. Les revenus hors salaire (loyers) font l'objet d'acomptes. Une régularisation a lieu l'année suivante.`,lvl:`Débutant`},
+    {t:`Déclaration des revenus fonciers`,c:`Les loyers de location nue se déclarent en micro-foncier (abattement 30% si <15 000€) ou au réel (formulaire 2044). Les loyers meublés (LMNP) se déclarent en BIC (micro ou réel via 2031).`,lvl:`Avancé`},
+    {t:`IFI — Impôt sur la Fortune Immobilière`,c:`Impôt annuel sur le patrimoine immobilier net taxable >1,3 M€. Ne concerne que l'immobilier (pas les placements financiers). La résidence principale bénéficie d'un abattement de 30%. La plupart des épargnants n'y sont pas soumis.`,lvl:`Avancé`},
+    {t:`Taxe d'habitation`,c:`Supprimée sur la résidence principale depuis 2023. Reste due sur les résidences secondaires et les logements vacants dans certaines zones. À distinguer de la taxe foncière, payée par le propriétaire.`,lvl:`Débutant`},
+    {t:`CSG déductible`,c:`Une fraction de la CSG payée sur certains revenus du patrimoine (6,8%) est déductible du revenu imposable l'année suivante, si vous êtes au barème. Réduit légèrement l'impôt futur. Automatique dans la déclaration.`,lvl:`Avancé`},
+    {t:`Abattement pour durée de détention`,c:`Sur certaines plus-values (immobilier, titres acquis avant 2018), des abattements réduisent l'imposition selon les années de détention. Immobilier : exonération d'impôt à 22 ans, de sociaux à 30 ans.`,lvl:`Avancé`},
+    {t:`Report et imputation des moins-values`,c:`Une moins-value sur des titres s'impute sur les plus-values de même nature de l'année, et se reporte 10 ans. Permet de réduire l'impôt futur sur vos gains. À déclarer pour ne pas perdre le report.`,lvl:`Avancé`},
+    {t:`Fiscalité des dividendes`,c:`Imposés au PFU 30% ou au barème + 17,2%. Un abattement de 40% s'applique si on opte pour le barème. Dans un PEA, les dividendes d'actions européennes échappent à l'impôt tant qu'ils restent dans l'enveloppe.`,lvl:`Intermédiaire`},
+    {t:`Fiscalité de l'assurance-vie`,c:`Après 8 ans, abattement annuel de 4 600€ (9 200€ pour un couple) sur les gains retirés, puis 7,5% + 17,2%. Avant 8 ans, PFU 30%. L'AV est l'enveloppe reine pour l'épargne long terme et la transmission.`,lvl:`Intermédiaire`},
+    {t:`Fiscalité du PER`,c:`Les versements sont déductibles du revenu imposable (dans la limite d'un plafond). À la sortie (retraite), le capital est imposé au barème et les plus-values au PFU. Idéal si votre TMI baisse à la retraite.`,lvl:`Intermédiaire`},
+    {t:`Plafond épargne retraite (PER)`,c:`Les versements déductibles sont plafonnés à 10% des revenus professionnels de l'année (avec un minimum et un maximum). Les plafonds non utilisés des 3 dernières années sont reportables. Visible sur votre avis d'imposition.`,lvl:`Avancé`},
+    {t:`Prélèvement forfaitaire libératoire`,c:`Option d'imposition immédiate à taux fixe sur certains revenus. De moins en moins utilisé depuis le PFU. À connaître pour d'anciens contrats.`,lvl:`Avancé`},
+    {t:`Exit tax`,c:`Taxe sur les plus-values latentes lors d'un transfert de domicile fiscal hors de France, au-delà de certains seuils de patrimoine. Concerne peu d'épargnants mais à connaître en cas d'expatriation.`,lvl:`Avancé`},
+    {t:`Optimisation du foyer fiscal`,c:`Le rattachement d'un enfant majeur, le mariage/PACS, ou la répartition des revenus influencent l'impôt. Le PACS permet une imposition commune, souvent avantageuse. Chaque situation mérite une simulation.`,lvl:`Intermédiaire`},
+    {t:`Fiscalité des livrets réglementés`,c:`Livret A, LDDS, LEP : intérêts totalement exonérés d'impôt et de prélèvements sociaux. C'est leur grand atout, au prix d'un rendement et d'un plafond limités. Épargne de précaution idéale.`,lvl:`Débutant`},
+    {t:`Fiscalité des comptes à terme`,c:`Les intérêts d'un compte à terme ou d'un livret bancaire classique sont soumis au PFU 30%. Moins avantageux fiscalement que les livrets réglementés. À réserver aux excédents de trésorerie.`,lvl:`Intermédiaire`},
+    {t:`Don familial exonéré`,c:`Don d'argent (TEPA) : jusqu'à 31 865€ tous les 15 ans par parent/grand-parent à un enfant/petit-enfant majeur, exonéré de droits, cumulable avec les abattements de donation. Outil clé de transmission anticipée.`,lvl:`Avancé`},
+    {t:`Déclarer un compte à l'étranger`,c:`Tout compte détenu à l'étranger (courtier, banque, crypto) doit être déclaré chaque année (formulaire 3916). L'oubli expose à de lourdes amendes. Obligation souvent méconnue des investisseurs.`,lvl:`Intermédiaire`},
+    {t:`Contrôle fiscal et prescription`,c:`L'administration peut contrôler les 3 dernières années (10 ans en cas de fraude ou compte étranger non déclaré). Conserver ses justificatifs (achats, travaux, donations) est essentiel pour se défendre.`,lvl:`Intermédiaire`}
+  ]},
+  transmission: { emoji:'🎁', label:`Transmission`, color:'#e07a5b', fiches:[
+    {t:`Succession — principe`,c:`À un décès, le patrimoine est transmis aux héritiers selon la loi ou le testament. Des droits de succession peuvent s'appliquer après abattements. Anticiper permet de réduire fortement, voire d'annuler, ces droits.`,lvl:`Débutant`},
+    {t:`Abattement succession enfant`,c:`Chaque enfant bénéficie d'un abattement de 100 000€ sur ce qu'il reçoit d'un parent, sans droits. Au-delà, un barème progressif (5% à 45%) s'applique. Cet abattement se reconstitue tous les 15 ans en cas de donation.`,lvl:`Intermédiaire`},
+    {t:`Barème des droits de succession`,c:`En ligne directe (parent-enfant), après abattement : 5% jusqu'à 8 072€, puis par tranches jusqu'à 45% au-delà de 1,8 M€. Entre frères/sœurs ou tiers, les taux sont bien plus élevés (35-60%).`,lvl:`Avancé`},
+    {t:`Donation de son vivant`,c:`Transmettre un bien ou de l'argent avant son décès. Permet d'utiliser les abattements (100 000€/enfant/15 ans) plusieurs fois sur une vie, réduisant la facture successorale. Acte souvent notarié.`,lvl:`Intermédiaire`},
+    {t:`Don familial de somme d'argent`,c:`En plus des 100 000€, un don d'argent de 31 865€ par parent à un enfant majeur est exonéré tous les 15 ans (si donateur <80 ans). Cumulable, c'est un levier puissant de transmission anticipée.`,lvl:`Avancé`},
+    {t:`Donation-partage`,c:`Donation qui répartit les biens entre héritiers du vivant du donateur, figeant les valeurs au jour de l'acte. Évite les conflits futurs et les réévaluations. Très utilisée pour transmettre équitablement.`,lvl:`Avancé`},
+    {t:`Démembrement de propriété`,c:`Séparer la nue-propriété (le bien) de l'usufruit (les revenus/usage). Donner la nue-propriété à ses enfants en gardant l'usufruit transmet à moindre coût : seule la nue-propriété est taxée, et l'usufruit rejoint la pleine propriété au décès sans droits.`,lvl:`Avancé`},
+    {t:`Usufruit et nue-propriété`,c:`L'usufruitier jouit du bien et perçoit les revenus ; le nu-propriétaire détient le bien sans en jouir. La valeur se répartit selon l'âge de l'usufruitier (barème fiscal). Au décès de l'usufruitier, le nu-propriétaire récupère la pleine propriété.`,lvl:`Avancé`},
+    {t:`Assurance-vie et succession`,c:`Les capitaux transmis via l'assurance-vie échappent en grande partie aux droits de succession. Versements avant 70 ans : abattement de 152 500€ par bénéficiaire. C'est l'outil de transmission le plus efficace.`,lvl:`Intermédiaire`},
+    {t:`AV — versements après 70 ans`,c:`Les primes versées après 70 ans ne bénéficient que d'un abattement global de 30 500€ (tous bénéficiaires), mais les gains restent exonérés. Il reste souvent intéressant de continuer à alimenter son contrat.`,lvl:`Avancé`},
+    {t:`Clause bénéficiaire`,c:`Désigne qui reçoit le capital de l'assurance-vie au décès. À rédiger avec soin (ex. « mon conjoint, à défaut mes enfants par parts égales, à défaut mes héritiers »). Une clause bien pensée optimise la transmission.`,lvl:`Intermédiaire`},
+    {t:`Réserve héréditaire`,c:`Part du patrimoine qui revient obligatoirement aux enfants (la « réserve »). On ne peut pas déshériter ses enfants. La « quotité disponible » est la part librement transmissible à qui l'on veut (conjoint, tiers).`,lvl:`Intermédiaire`},
+    {t:`Quotité disponible`,c:`Fraction du patrimoine dont on dispose librement par testament ou donation, en plus de la réserve des héritiers. Avec 1 enfant : 1/2 ; 2 enfants : 1/3 ; 3+ enfants : 1/4. Permet d'avantager un proche.`,lvl:`Avancé`},
+    {t:`Testament`,c:`Acte par lequel on organise sa succession. Olographe (manuscrit, daté, signé) ou authentique (chez le notaire). Permet de répartir la quotité disponible, désigner un légataire, ou préciser ses volontés. Révocable à tout moment.`,lvl:`Intermédiaire`},
+    {t:`Testament olographe`,c:`Rédigé entièrement à la main, daté et signé, sans notaire. Gratuit et simple mais à conserver précieusement (idéalement déposé chez un notaire). Doit respecter la réserve héréditaire pour être valable.`,lvl:`Intermédiaire`},
+    {t:`Succession du conjoint`,c:`Le conjoint survivant est exonéré de droits de succession (loi TEPA). Le partenaire de PACS aussi, s'il y a un testament. Le concubin, lui, est taxé à 60%. Le mariage ou le PACS protège donc fiscalement le survivant.`,lvl:`Intermédiaire`},
+    {t:`PACS et transmission`,c:`Le partenaire de PACS est exonéré de droits de succession, mais n'hérite PAS automatiquement sans testament. Rédiger un testament en sa faveur est indispensable pour le protéger. Différence majeure avec le mariage.`,lvl:`Intermédiaire`},
+    {t:`Donation au dernier vivant`,c:`Entre époux, elle augmente la part que le conjoint survivant peut recevoir, au-delà des droits légaux. Protège le conjoint, notamment en présence d'enfants. Acte notarié, révocable.`,lvl:`Avancé`},
+    {t:`Assurance-vie : hors succession`,c:`Sauf primes manifestement exagérées, les capitaux d'assurance-vie ne font pas partie de la succession civile : ils vont directement aux bénéficiaires désignés, hors réserve héréditaire. Souplesse précieuse.`,lvl:`Avancé`},
+    {t:`Transmettre un bien immobilier`,c:`L'immobilier se transmet via donation (démembrement souvent), succession ou SCI. Les droits se calculent sur la valeur. Donner tôt la nue-propriété réduit fortement le coût fiscal futur.`,lvl:`Intermédiaire`},
+    {t:`SCI familiale`,c:`Société Civile Immobilière : détenir un bien via des parts sociales, plus faciles à transmettre progressivement que le bien lui-même. Permet d'organiser la gestion et la transmission en famille. Formalités et comptabilité à prévoir.`,lvl:`Avancé`},
+    {t:`Transmettre aux petits-enfants`,c:`Un grand-parent peut donner 31 865€ (abattement petit-enfant) + 31 865€ (don familial TEPA) tous les 15 ans à chaque petit-enfant, exonérés. Saut de génération utile pour alléger la fiscalité globale.`,lvl:`Avancé`},
+    {t:`Assurance-vie multi-bénéficiaires`,c:`Désigner plusieurs bénéficiaires multiplie les abattements de 152 500€ (un par bénéficiaire). Un contrat bien structuré transmet d'importants capitaux sans droits. Clé de l'optimisation successorale.`,lvl:`Avancé`},
+    {t:`Droits de donation`,c:`Mêmes abattements et barème que la succession, mais recalculés tous les 15 ans. Donner régulièrement « purge » les abattements et transmet progressivement en franchise de droits. La régularité paie.`,lvl:`Intermédiaire`},
+    {t:`Rappel fiscal des 15 ans`,c:`Les donations de moins de 15 ans sont « rappelées » dans le calcul de la succession, réduisant les abattements disponibles. Au-delà de 15 ans, elles sont oubliées : d'où l'intérêt de commencer tôt.`,lvl:`Avancé`},
+    {t:`Pacte Dutreil`,c:`Dispositif permettant de transmettre une entreprise familiale avec un abattement de 75% sur la valeur, sous conditions d'engagement de conservation. Réservé aux transmissions d'entreprises. Très puissant.`,lvl:`Avancé`},
+    {t:`Assurance-vie : rachat vs transmission`,c:`De son vivant, on peut racheter (retirer) son argent librement. Au décès, le capital va aux bénéficiaires. L'AV combine épargne disponible ET outil de transmission : sa grande polyvalence.`,lvl:`Intermédiaire`},
+    {t:`Préparer sa succession`,c:`Lister son patrimoine, rédiger des clauses bénéficiaires claires, envisager des donations, consulter un notaire. Anticiper évite les conflits, réduit les droits et assure que ses volontés sont respectées.`,lvl:`Débutant`},
+    {t:`Indivision`,c:`Situation où plusieurs héritiers possèdent ensemble un bien, sans parts matérialisées. Source fréquente de blocages (toute décision requiert l'accord de tous). La donation-partage ou la SCI permettent de l'éviter.`,lvl:`Intermédiaire`},
+    {t:`Assurance-vie pour un enfant mineur`,c:`On peut désigner un enfant mineur bénéficiaire, avec une clause encadrant l'usage des fonds (ex. à sa majorité). Combine transmission, protection et horizon long. Pertinent pour préparer l'avenir d'un enfant.`,lvl:`Intermédiaire`}
+  ]},
+  enveloppes: { emoji:'💼', label:`PEA · AV · PER`, color:'#5b8dee', fiches:[
+    {t:`PEA — principe`,c:`Plan d'Épargne en Actions : enveloppe pour investir en actions et ETF européens. Plafond 150 000€. Après 5 ans, les gains sont exonérés d'impôt (hors 17,2% sociaux). L'outil idéal pour l'investissement actions long terme.`,lvl:`Débutant`},
+    {t:`PEA — fiscalité`,c:`Retrait avant 5 ans : imposition des gains (PFU 30%) et clôture du plan. Après 5 ans : exonération d'impôt, seuls les 17,2% de prélèvements sociaux s'appliquent. D'où l'importance de prendre date tôt.`,lvl:`Intermédiaire`},
+    {t:`PEA — prendre date`,c:`Ouvrir un PEA même avec 10€ fait courir le compteur des 5 ans. Plus tôt vous ouvrez, plus tôt vous atteignez l'exonération. Un geste simple aux effets fiscaux majeurs.`,lvl:`Débutant`},
+    {t:`PEA — titres éligibles`,c:`Actions d'entreprises européennes et ETF éligibles PEA (y compris synthétiques répliquant le S&P 500 ou le MSCI World). Les actions américaines en direct ne sont pas éligibles, d'où les ETF synthétiques.`,lvl:`Intermédiaire`},
+    {t:`PEA-PME`,c:`Complément du PEA classique dédié aux PME/ETI, avec un plafond supplémentaire de 225 000€ (plafond global commun). Plus risqué. Réservé aux investisseurs avertis cherchant à soutenir les petites entreprises.`,lvl:`Avancé`},
+    {t:`PEA vs CTO`,c:`Le PEA est fiscalement avantageux mais limité aux actions européennes. Le Compte-Titres Ordinaire (CTO) permet d'investir dans le monde entier (USA, émergents, obligations) mais sans avantage fiscal (PFU 30%). Les deux sont complémentaires.`,lvl:`Intermédiaire`},
+    {t:`Assurance-vie — principe`,c:`Enveloppe d'épargne polyvalente : fonds euros (sécurisé) et unités de compte (actions, ETF, immobilier). Fiscalité avantageuse après 8 ans et transmission optimisée. Le couteau suisse de l'épargne française.`,lvl:`Débutant`},
+    {t:`AV — fonds euros`,c:`Support garanti en capital, rendement ~2-3%/an, idéal pour sécuriser. Les gains sont acquis définitivement (effet cliquet). Rendement modeste mais sans risque de perte. Base de l'épargne prudente.`,lvl:`Débutant`},
+    {t:`AV — unités de compte`,c:`Supports non garantis (ETF, actions, SCPI) investis sur les marchés. Potentiel de rendement supérieur au fonds euros mais risque de perte en capital. Permettent de dynamiser le contrat sur le long terme.`,lvl:`Intermédiaire`},
+    {t:`AV — fiscalité 8 ans`,c:`Après 8 ans : abattement annuel de 4 600€ (9 200€ pour un couple) sur les gains retirés, puis 7,5% + 17,2%. Avant 8 ans : PFU 30%. La durée est la clé de l'optimisation.`,lvl:`Intermédiaire`},
+    {t:`AV — disponibilité`,c:`Contrairement à une idée reçue, l'argent d'une assurance-vie reste disponible à tout moment (rachat partiel ou total). Le délai de 8 ans n'est qu'un seuil fiscal, pas un blocage. Grande souplesse.`,lvl:`Débutant`},
+    {t:`AV — versements programmés`,c:`Alimenter son contrat automatiquement chaque mois (ex. 150€) permet d'investir avec discipline (DCA) et de lisser les points d'entrée sur les unités de compte. Idéal pour construire un capital long terme.`,lvl:`Débutant`},
+    {t:`AV — arbitrage`,c:`Déplacer son épargne entre fonds euros et unités de compte à l'intérieur du contrat, sans fiscalité tant qu'on ne retire pas. Permet de sécuriser ses gains ou de dynamiser selon le contexte.`,lvl:`Intermédiaire`},
+    {t:`AV — gestion pilotée vs libre`,c:`Pilotée : un gérant gère l'allocation selon votre profil (frais supplémentaires). Libre : vous choisissez vos supports (moins cher, plus de contrôle). La gestion libre avec quelques ETF est souvent la plus efficace.`,lvl:`Intermédiaire`},
+    {t:`AV en ligne vs bancaire`,c:`Les contrats en ligne (Linxea, Lucya, Placement-direct) offrent des frais réduits (0% sur versement, large choix d'ETF). Les contrats bancaires facturent souvent des frais d'entrée élevés. Les frais rognent la performance.`,lvl:`Intermédiaire`},
+    {t:`PER — principe`,c:`Plan d'Épargne Retraite : épargner pour la retraite avec déduction fiscale à l'entrée. L'argent est bloqué jusqu'à la retraite (sauf cas de déblocage). Sortie en capital ou en rente. Avantage fiscal fonction du TMI.`,lvl:`Débutant`},
+    {t:`PER — déduction à l'entrée`,c:`Les versements se déduisent du revenu imposable (dans la limite d'un plafond). À 30% de TMI, 1 000€ versés économisent 300€ d'impôt. Plus votre TMI est élevé, plus le PER est intéressant.`,lvl:`Intermédiaire`},
+    {t:`PER — sortie`,c:`À la retraite : capital (en une fois ou fractionné) ou rente viagère. Le capital issu des versements déduits est imposé au barème ; les gains au PFU. Intéressant si votre TMI baisse à la retraite.`,lvl:`Intermédiaire`},
+    {t:`PER — cas de déblocage anticipé`,c:`Achat de la résidence principale, décès du conjoint, invalidité, surendettement, fin de droits chômage. Hors ces cas, l'argent est bloqué jusqu'à la retraite. À intégrer dans sa réflexion avant de verser.`,lvl:`Intermédiaire`},
+    {t:`PER — pour qui ?`,c:`Surtout pertinent avec un TMI élevé (30%+) et une baisse de revenus anticipée à la retraite. Pour un TMI à 11%, l'avantage est faible et le blocage pèse : le PEA ou l'AV sont souvent préférables.`,lvl:`Avancé`},
+    {t:`PEA ou AV : lequel d'abord ?`,c:`PEA pour les actions/ETF à frais réduits et exonération à 5 ans. AV pour la diversification (fonds euros, SCPI), la souplesse et la transmission. Beaucoup combinent les deux : PEA pour la performance, AV pour la sécurité et la succession.`,lvl:`Intermédiaire`},
+    {t:`PEA + AV + PER : la combinaison`,c:`PEA = moteur actions peu fiscalisé. AV = diversification et transmission. PER = optimisation fiscale si TMI élevé. Une stratégie patrimoniale complète utilise ces enveloppes de façon complémentaire selon ses objectifs.`,lvl:`Avancé`},
+    {t:`Plan d'Épargne Entreprise (PEE)`,c:`Dispositif d'épargne salariale avec abondement de l'employeur (argent gratuit !). Blocage 5 ans sauf cas de déblocage. L'abondement booste fortement le rendement : à saisir quand il est proposé.`,lvl:`Intermédiaire`},
+    {t:`Abondement employeur`,c:`Somme versée par l'employeur en complément de vos versements sur le PEE/PERCO (ex. +50%). C'est un gain immédiat et défiscalisé. Toujours maximiser l'abondement avant d'épargner ailleurs : c'est le meilleur rendement garanti.`,lvl:`Intermédiaire`},
+    {t:`PERCO / PER Collectif`,c:`Épargne retraite d'entreprise, souvent abondée. Bloquée jusqu'à la retraite (sauf cas). Complète le PEE pour la retraite. Vérifier les frais et supports proposés par l'employeur.`,lvl:`Avancé`},
+    {t:`Frais des enveloppes`,c:`Frais d'entrée, de gestion, d'arbitrage, de supports (TER des ETF). Ils s'accumulent et rognent la performance sur 30 ans. Privilégier les contrats et courtiers à frais réduits est l'une des décisions les plus rentables.`,lvl:`Intermédiaire`},
+    {t:`Transférabilité`,c:`Un PER peut être transféré vers un autre (frais plafonnés). Une AV ne se transfère pas d'un assureur à l'autre sans perdre l'antériorité fiscale (sauf transfert interne Fourgous/loi PACTE). Bien choisir son contrat dès le départ.`,lvl:`Avancé`},
+    {t:`Nantissement`,c:`Mettre en garantie son contrat d'assurance-vie ou PEA pour obtenir un crédit, sans le clôturer. Permet d'emprunter tout en gardant son épargne investie. Technique patrimoniale avancée.`,lvl:`Avancé`},
+    {t:`Clôturer ou garder une enveloppe`,c:`Garder un vieux PEA ou une AV de +8 ans conserve l'antériorité fiscale, même vide. Ne jamais clôturer une enveloppe fiscalement mature sans raison : l'antériorité est un actif précieux.`,lvl:`Intermédiaire`},
+    {t:`Diversifier ses enveloppes`,c:`Répartir son épargne entre PEA, AV, PER et livrets permet d'optimiser fiscalité, disponibilité et transmission. Chaque enveloppe a sa fonction : la combinaison intelligente fait la différence sur 30 ans.`,lvl:`Intermédiaire`}
+  ]},
+  livrets: { emoji:'💰', label:`Livrets · Or · Épargne`, color:'#c9a84c', fiches:[
+    {t:`Livret A`,c:`Livret réglementé, 100% garanti et disponible. Plafond 22 950€. Intérêts exonérés d'impôt et de prélèvements sociaux. Taux fixé par l'État. Base de l'épargne de précaution de tous les Français.`,lvl:`Débutant`},
+    {t:`LDDS`,c:`Livret de Développement Durable et Solidaire. Même taux que le Livret A, plafond 12 000€, exonéré d'impôt. Complément naturel du Livret A pour l'épargne de précaution. Finance l'économie sociale et verte.`,lvl:`Débutant`},
+    {t:`LEP — Livret d'Épargne Populaire`,c:`Réservé aux revenus modestes (sous plafond de revenu fiscal), c'est le livret le mieux rémunéré (taux supérieur au Livret A), exonéré d'impôt. Plafond 10 000€. À ouvrir en priorité si vous y êtes éligible.`,lvl:`Intermédiaire`},
+    {t:`Épargne de précaution`,c:`Matelas de sécurité en argent disponible immédiatement, couvrant 3 à 6 mois de dépenses. À placer sur Livret A/LDDS/LEP. Priorité absolue AVANT d'investir : elle évite de vendre ses placements au mauvais moment.`,lvl:`Débutant`},
+    {t:`Combien d'épargne de précaution ?`,c:`Règle courante : 3 à 6 mois de dépenses courantes. Un salarié stable peut viser 3 mois, un revenu irrégulier 6 mois ou plus. Au-delà, l'excédent dort : mieux vaut l'investir pour le faire travailler.`,lvl:`Débutant`},
+    {t:`Livret vs investissement`,c:`Les livrets sécurisent mais rapportent peu (le rendement couvre à peine l'inflation). Au-delà de l'épargne de précaution, laisser trop d'argent sur un livret fait perdre du pouvoir d'achat : investir devient nécessaire.`,lvl:`Débutant`},
+    {t:`Inflation`,c:`Hausse générale des prix qui érode le pouvoir d'achat de l'argent. À 2% d'inflation, 100€ ne valent plus que ~82€ dans 10 ans. Un placement doit battre l'inflation pour réellement enrichir. L'ennemi silencieux de l'épargnant.`,lvl:`Débutant`},
+    {t:`Taux réel`,c:`Rendement d'un placement moins l'inflation. Un livret à 3% avec 2% d'inflation ne rapporte que 1% « réel ». Raisonner en taux réel évite l'illusion monétaire. Les actions et l'immobilier battent historiquement l'inflation.`,lvl:`Intermédiaire`},
+    {t:`Compte à terme`,c:`Somme bloquée sur une durée fixe (quelques mois à plusieurs années) en échange d'un taux garanti. Intérêts fiscalisés (PFU 30%). Utile pour un projet daté, moins souple que les livrets réglementés.`,lvl:`Intermédiaire`},
+    {t:`Livret bancaire fiscalisé`,c:`Livret proposé par les banques au-delà des livrets réglementés. Taux souvent attractif en promotion, mais intérêts soumis au PFU 30%. À comparer en net avec les livrets réglementés exonérés.`,lvl:`Intermédiaire`},
+    {t:`Or physique — valeur refuge`,c:`L'or protège en période de crise, d'inflation ou d'instabilité géopolitique. Il ne verse pas de revenu mais conserve sa valeur sur le très long terme. Une diversification de 5-10% du patrimoine est souvent conseillée.`,lvl:`Intermédiaire`},
+    {t:`Or — fiscalité`,c:`Plus-value sur l'or physique : taxe forfaitaire de 11,5% OU régime des plus-values (36,2% avec abattement, exonération totale après 22 ans de détention). Conserver sa facture d'achat est essentiel pour choisir le régime.`,lvl:`Avancé`},
+    {t:`Or physique vs or papier`,c:`L'or physique (pièces, lingots) se détient réellement, hors système financier, mais implique stockage et assurance. L'or papier (ETF or) est liquide et simple mais sans possession réelle. Les deux ont leur place.`,lvl:`Intermédiaire`},
+    {t:`Bullion — pièce d'investissement`,c:`Pièce d'or ou d'argent vendue proche du cours du métal (faible prime), destinée à l'investissement (ex. Napoléon, Krugerrand, Marianne-Or). Liquide et reconnue mondialement. À distinguer des pièces de collection.`,lvl:`Intermédiaire`},
+    {t:`Argent métal`,c:`Moins cher que l'or, plus volatil, avec une demande industrielle forte. L'argent physique supporte la TVA 20% à l'achat (contrairement à l'or), ce qui pèse sur la rentabilité. Diversification possible mais plus spéculative.`,lvl:`Avancé`},
+    {t:`Prime d'une pièce d'or`,c:`Écart entre le prix d'une pièce et la valeur de son métal. Une prime faible (<5%) est préférable pour l'investissement. Elle varie selon l'offre, la demande et la rareté. À surveiller à l'achat comme à la revente.`,lvl:`Avancé`},
+    {t:`Cryptomonnaies`,c:`Actifs numériques très volatils (Bitcoin, Ethereum). Potentiel élevé mais risque de perte totale. À réserver à une petite part du patrimoine qu'on accepte de perdre. Fiscalité : PFU 30% sur les plus-values converties en euros.`,lvl:`Avancé`},
+    {t:`Épargne logement (PEL/CEL)`,c:`Le Plan et le Compte Épargne Logement permettent d'épargner en vue d'un achat immobilier, avec un droit à prêt. Rendement et avantages dépendent de la date d'ouverture. Moins attractifs aujourd'hui qu'autrefois.`,lvl:`Intermédiaire`},
+    {t:`Fonds euros vs Livret A`,c:`Le fonds euros d'une assurance-vie est garanti comme un livret, souvent mieux rémunéré, mais les gains sont fiscalisés (sauf abattement AV 8 ans) et l'argent un peu moins immédiatement disponible. Complémentaires.`,lvl:`Intermédiaire`},
+    {t:`Diversification des classes d'actifs`,c:`Répartir entre actions (croissance), immobilier (revenus), obligations/fonds euros (sécurité), or (refuge) et liquidités (précaution). Chaque classe réagit différemment aux cycles : la diversification lisse les performances.`,lvl:`Intermédiaire`},
+    {t:`Pyramide du patrimoine`,c:`Base : épargne de précaution (livrets). Étage : sécurité (fonds euros, obligations). Sommet : croissance (actions, immobilier) et diversification (or). Construire de bas en haut assure des fondations solides.`,lvl:`Débutant`},
+    {t:`Objectif et horizon`,c:`Chaque projet (précaution, achat, retraite) a un horizon et donc des placements adaptés : court terme = livrets ; moyen terme = fonds euros/obligations ; long terme = actions/immobilier. Aligner placement et horizon est fondamental.`,lvl:`Débutant`},
+    {t:`Automatiser son épargne`,c:`Mettre en place des virements automatiques vers ses placements dès réception du salaire (« se payer d'abord »). L'épargne devient indolore et régulière. L'automatisation bat la volonté sur le long terme.`,lvl:`Débutant`},
+    {t:`Épargne et primes`,c:`Les primes (13e mois, intéressement) sont l'occasion d'alimenter ses enveloppes sans rogner le budget courant. Les affecter d'avance à l'investissement évite qu'elles se diluent dans les dépenses.`,lvl:`Débutant`},
+    {t:`Taux d'épargne`,c:`Part de vos revenus que vous épargnez chaque mois. Viser 10-20% est un bon objectif. Plus le taux est élevé et régulier, plus le patrimoine se construit vite. C'est le levier n°1, avant même le rendement.`,lvl:`Débutant`},
+    {t:`Budget 50/30/20`,c:`Règle d'allocation du revenu : 50% besoins, 30% envies, 20% épargne/investissement. Simple cadre pour piloter ses finances et dégager une capacité d'épargne régulière. À adapter à sa situation.`,lvl:`Débutant`},
+    {t:`Fonds de roulement vs placement`,c:`Garder sur le compte courant juste de quoi couvrir les dépenses du mois. Le reste va sur livrets (précaution) puis placements. Laisser dormir de grosses sommes sur le compte courant est une perte sèche.`,lvl:`Débutant`},
+    {t:`Rendement/risque`,c:`Plus un placement promet de rendement, plus il comporte de risque. Aucun placement n'offre haut rendement ET sécurité totale : méfiance absolue face à de telles promesses (arnaques). Le couple rendement/risque est indissociable.`,lvl:`Débutant`},
+    {t:`Arnaques financières`,c:`Promesses de rendements élevés garantis, pression à investir vite, placements « exclusifs » non régulés : ce sont des signaux d'arnaque. Vérifier l'agrément AMF/ACPR et ne jamais investir dans ce qu'on ne comprend pas.`,lvl:`Débutant`},
+    {t:`Se former en continu`,c:`Le meilleur investissement est dans ses connaissances. Comprendre les mécanismes (fiscalité, enveloppes, marchés) permet de décider seul, d'éviter les erreurs coûteuses et les mauvais conseils. Ce module en est la première brique.`,lvl:`Débutant`}
+  ]}
+};
+window.LEARN_MODULES = LEARN_MODULES;
+
+// ══════════════════════════════════════════════════
+// ONGLET APPRENTISSAGE — fiches pédagogiques
+// ══════════════════════════════════════════════════
+var _learnCurrentModule = 'bourse';
+var _learnSearch = '';
+
+function _renderAcademieBanner() {
+  if (typeof ACADEMIE_COURS === 'undefined') return '';
+  var S = window._pState ? window._pState() : null;
+  var valides = (S && S.coursValides) || [];
+  var pct = Math.round(valides.length / ACADEMIE_COURS.length * 100);
+  var html = '<div style="background:linear-gradient(135deg,rgba(212,168,83,0.12),rgba(155,114,207,0.08));border:1px solid var(--gold)44;border-radius:14px;padding:16px;margin-bottom:20px;">';
+  html += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">';
+  html += '<div><span style="font-size:15px;font-weight:700;">🎓 Académie patrimoniale</span>';
+  html += '<div style="font-size:10px;color:var(--muted);margin-top:2px;">Cours personnalisés selon ta situation · Progression ' + valides.length + '/' + ACADEMIE_COURS.length + '</div></div>';
+  html += '<div style="min-width:120px;"><div style="height:6px;background:var(--bd);border-radius:3px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:var(--gold);border-radius:3px;"></div></div></div>';
+  html += '</div>';
+  html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">';
+  function _nivRangC(l){ return l==='Débutant'?0 : (l==='Avancé'?2 : 1); }
+  var coursTriés = ACADEMIE_COURS.slice().sort(function(a,b){ return _nivRangC(a.niveau) - _nivRangC(b.niveau); });
+  coursTriés.forEach(function(c) {
+    var done = valides.indexOf(c.id) >= 0;
+    var nivCol = c.niveau === 'Débutant' ? 'var(--green)' : c.niveau === 'Intermédiaire' ? 'var(--gold)' : '#e07a5b';
+    html += '<button onclick="ouvrirCours(\'' + c.id + '\')" style="text-align:left;background:var(--s2);border:1px solid ' + (done?'var(--green)44':'var(--bd)') + ';border-radius:10px;padding:10px 12px;cursor:pointer;font-family:inherit;transition:all .2s;">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">';
+    html += '<span style="font-size:12px;font-weight:600;line-height:1.3;">' + c.emoji + ' ' + c.titre + '</span>';
+    html += (done ? '<span style="color:var(--green);font-size:12px;flex-shrink:0;">✓</span>' : '') + '</div>';
+    html += '<div style="font-size:9px;color:var(--muted);margin-top:4px;">' + c.description + '</div>';
+    html += '<div style="margin-top:6px;"><span style="font-size:8px;font-weight:700;color:' + nivCol + ';border:1px solid ' + nivCol + '55;border-radius:5px;padding:1px 5px;">' + c.niveau.toUpperCase() + '</span> <span style="font-size:8px;color:var(--muted);">⏱ ' + c.duree + ' min</span></div>';
+    html += '</button>';
+  });
+  html += '</div></div>';
+  return html;
+}
+window._renderAcademieBanner = _renderAcademieBanner;
+
+function renderApprentissage() {
+  var el = document.getElementById('apprentissage-content');
+  if (!el) return;
+  var mods = LEARN_MODULES;
+
+  // Académie en haut (cours personnalisés) — masquée pendant une recherche
+  var html = (_learnSearch.trim().length < 2) ? _renderAcademieBanner() : '';
+
+  // Barre de modules
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">';
+  Object.keys(mods).forEach(function(k) {
+    var m = mods[k];
+    var active = k === _learnCurrentModule;
+    html += '<button onclick="selectLearnModule(\'' + k + '\')" style="'
+      + 'background:' + (active ? m.color : 'var(--s2)') + ';'
+      + 'color:' + (active ? '#1a1a2e' : 'var(--text)') + ';'
+      + 'border:1px solid ' + m.color + '44;border-radius:20px;padding:7px 14px;cursor:pointer;'
+      + 'font-family:inherit;font-size:11px;font-weight:' + (active ? '700' : '500') + ';transition:all .2s;">'
+      + m.emoji + ' ' + m.label + ' <span style="opacity:.6;font-size:9px;">(' + m.fiches.length + ')</span></button>';
+  });
+  html += '</div>';
+
+  // Barre de recherche
+  html += '<div style="margin-bottom:16px;">';
+  html += '<input type="text" id="learn-search" placeholder="🔍 Rechercher dans toutes les fiches..." '
+    + 'value="' + _learnSearch.replace(/"/g,'&quot;') + '" oninput="onLearnSearch(this.value)" '
+    + 'style="width:100%;padding:10px 14px;font-size:13px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--text);">';
+  html += '</div>';
+
+  // Fiches
+  var m = mods[_learnCurrentModule];
+  var fiches, titre;
+  if (_learnSearch.trim().length >= 2) {
+    // Recherche globale
+    fiches = [];
+    var q = _learnSearch.toLowerCase();
+    Object.keys(mods).forEach(function(k){
+      mods[k].fiches.forEach(function(f){
+        if (f.t.toLowerCase().indexOf(q) >= 0 || f.c.toLowerCase().indexOf(q) >= 0)
+          fiches.push(Object.assign({}, f, {_mod:k, _color:mods[k].color, _emoji:mods[k].emoji}));
+      });
+    });
+    titre = fiches.length + ' résultat' + (fiches.length>1?'s':'') + ' pour « ' + _learnSearch + ' »';
+  } else {
+    fiches = m.fiches.map(function(f){ return Object.assign({}, f, {_mod:_learnCurrentModule, _color:m.color, _emoji:m.emoji}); });
+    titre = m.emoji + ' ' + m.label + ' — ' + fiches.length + ' fiches';
+  }
+
+  html += '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;font-family:JetBrains Mono,monospace;">' + titre + '</div>';
+
+  if (!fiches.length) {
+    html += '<div style="text-align:center;color:var(--muted);padding:30px;">Aucune fiche trouvée.</div>';
+  } else {
+    // Trier par niveau : Débutant → Intermédiaire → Avancé
+    function _nivRang(l){ return l==='Débutant'?0 : (l==='Avancé'?2 : 1); }
+    fiches = fiches.slice().sort(function(a,b){
+      return _nivRang(a.lvl) - _nivRang(b.lvl);
+    });
+
+    var lues = _getFichesLues();
+    var nbLues = fiches.filter(function(f){ return lues[f._mod+'|'+f.t]; }).length;
+
+    // Compteur lu + bouton tout réinitialiser
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">';
+    html += '<span style="font-size:10px;color:var(--muted);font-family:JetBrains Mono,monospace;">✓ ' + nbLues + '/' + fiches.length + ' lues</span>';
+    if (nbLues > 0) html += '<button onclick="_resetFichesLues()" style="font-size:9px;background:none;border:1px solid var(--bd);border-radius:12px;padding:3px 10px;color:var(--muted);cursor:pointer;font-family:inherit;">↺ Réinitialiser les lu</button>';
+    html += '</div>';
+
+    var lastLvl = null;
+    html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;">';
+    fiches.forEach(function(f, i) {
+      var lvlCol = f.lvl === 'Débutant' ? 'var(--green)' : f.lvl === 'Intermédiaire' ? 'var(--gold)' : '#e07a5b';
+      var key = f._mod + '|' + f.t;
+      var lu = !!lues[key];
+      var keyEsc = key.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+      html += '<div style="background:var(--s2);border-radius:12px;padding:16px;border-left:3px solid ' + (lu ? 'var(--green)' : f._color) + ';opacity:' + (lu ? '0.62' : '1') + ';transition:opacity .2s;">';
+      html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">';
+      html += '<div style="font-weight:700;font-size:13px;line-height:1.3;">' + (_learnSearch ? f._emoji + ' ' : '') + f.t + '</div>';
+      html += '<span style="font-size:8px;font-weight:700;color:' + lvlCol + ';border:1px solid ' + lvlCol + '55;border-radius:6px;padding:2px 6px;white-space:nowrap;flex-shrink:0;">' + f.lvl.toUpperCase() + '</span>';
+      html += '</div>';
+      html += '<div style="font-size:11.5px;line-height:1.65;color:var(--muted);">' + f.c + '</div>';
+      // Bouton Lu
+      html += '<div style="margin-top:10px;text-align:right;">';
+      html += '<button data-fkey="' + keyEsc + '" onclick="_toggleFicheLue(this.dataset.fkey)" style="font-size:9px;font-weight:700;border-radius:12px;padding:3px 12px;cursor:pointer;font-family:inherit;border:1px solid ' + (lu ? 'var(--green)' : 'var(--bd)') + ';background:' + (lu ? 'var(--green)22' : 'transparent') + ';color:' + (lu ? 'var(--green)' : 'var(--muted)') + ';">' + (lu ? '✓ Lu' : 'Marquer lu') + '</button>';
+      html += '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
+  el.innerHTML = html;
+}
+
+// ── Système "Lu" pour les fiches ─────────────────────────────
+function _getFichesLues() {
+  try { return JSON.parse(localStorage.getItem('vesta-learn-lues') || '{}'); } catch(e) { return {}; }
+}
+function _toggleFicheLue(key) {
+  var lues = _getFichesLues();
+  if (lues[key]) delete lues[key]; else lues[key] = Date.now();
+  try { localStorage.setItem('vesta-learn-lues', JSON.stringify(lues)); } catch(e) {}
+  renderApprentissage();
+}
+window._toggleFicheLue = _toggleFicheLue;
+function _resetFichesLues() {
+  try { localStorage.removeItem('vesta-learn-lues'); } catch(e) {}
+  renderApprentissage();
+  if (window._toast) window._toast('Marques « lu » réinitialisées');
+}
+window._resetFichesLues = _resetFichesLues;
+window.renderApprentissage = renderApprentissage;
+
+function selectLearnModule(k) {
+  _learnCurrentModule = k;
+  _learnSearch = '';
+  renderApprentissage();
+}
+window.selectLearnModule = selectLearnModule;
+
+var _learnSearchTimer = null;
+function onLearnSearch(v) {
+  _learnSearch = v;
+  clearTimeout(_learnSearchTimer);
+  _learnSearchTimer = setTimeout(function(){
+    renderApprentissage();
+    var inp = document.getElementById('learn-search');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }, 250);
+}
+window.onLearnSearch = onLearnSearch;
+
+</script>
 </body>
 </html>
